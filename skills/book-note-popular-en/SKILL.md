@@ -4,7 +4,7 @@ description: Produce plain-English reader's guides ("Plain Edition" reading note
 agent_created: true
 ---
 
-# Plain-English Reading Notes (v1.1)
+# Plain-English Reading Notes (v1.1.1)
 
 ## Purpose
 
@@ -39,7 +39,7 @@ Both tiers use the same ten sections. Only density changes: the deep tier gets l
 | 2 | Author and Context | Set the scene | Author, writing background, era; flag that the book's generalizations are *of their moment*, not eternal truth |
 | 3 | Five-Minute Read | The causal chain | One chain (A → B → C → D) that carries the whole book; mark the backbone chapters |
 | 4 | Core Concepts Dictionary | Make it concrete | Plain-English gloss + life example. For fiction, treat names, places, and recurring motifs as the "concepts" |
-| 5 | Chapter Map | Reading route | One line per chapter in original order; **no star ratings** — use Core chapter / Close read / Background |
+| 5 | Chapter Map | Reading route | One line per chapter in original order; **no star ratings** — use Core chapter / Close read / Background. Over 30 chapters: group by part or five per row, order unchanged |
 | 6 | The N Lines Worth Remembering | Golden lines | Verbatim quote + locator + one plain-English gloss; `[Original]` list items auto-render as quote cards |
 | 7 | What the Book Gets Right / Where to Push Back | Value + critical distance | Say what it does well, then flag the blind spots (empire, gender, class, science) without moralising |
 | 8 | When a Classic Meets Today | Dialogue with today | Land it in a contemporary phenomenon + a literary cross-check + 1–2 further-reading titles |
@@ -60,6 +60,7 @@ Blank skeleton: `assets/note-template.md`.
 8. **Dialogue with today**: contemporary phenomenon + literary cross-check + further reading.
 9. **Historical honesty for older books**: name the dated attitudes (imperialism in Haggard, racial language in Twain, gender norms in Alcott) in section 7 rather than silently editing them out — a guide that hides this teaches the wrong lesson.
 10. **Three-file format**: md (source), html (browser), pdf (print/share).
+11. **Long books get grouped chapter maps.** Above 30 chapters, group rows by part or five chapters at a time and label the range (`Ch. 12–16`); a 90-row table is unreadable and a 47-row one pushes the whole guide past its page band.
 
 ## Workflow
 
@@ -88,6 +89,17 @@ python scripts/build_notes.py books_a.json books_b.json --src "D:/.../世界名�
 4. **Verify the batch**: `python scripts/verify_batch.py --dir "D:/.../读书笔记英文版"`.
 5. **Update the reading-list file** (`精选书单-100本.md`): mark the batch done, keep a running count so the next session knows where it stopped.
 
+## Publishing
+
+The skill is public at `xiaoyuerslq1974/xiaoshitou1974` under `skills/book-note-popular-en/`.
+Updating it means updating that subdirectory — not creating a repository. The full
+procedure, the auth matrix (the WorkBuddy connector is read-only here) and the traps are
+in `references/publishing.md`. Short version: device-flow code → `device_login.py` →
+`gh_publish.py --repo xiaoshitou1974 --prefix skills/book-note-popular-en`.
+
+Keep three copies byte-identical: the local skill folder, the zip in `D:/WorkBuddy技能库/`,
+and the GitHub subdirectory.
+
 ## Quality Checklist
 
 - [ ] Ten sections present (fuzzy-matched headings; all ten required in batch mode)
@@ -109,7 +121,9 @@ python scripts/build_notes.py books_a.json books_b.json --src "D:/.../世界名�
 - `assets/note-template.md` — ten-section skeleton (fiction notes included)
 - `assets/books-sample.json` — a minimal working book record
 - `references/book-json-schema.md` — every field, with writing guidance
-- `references/gutenberg-workflow.md` — text sourcing, integrity audit, common traps
+- `references/gutenberg-workflow.md` — text sourcing, integrity audit, heading vocabulary, common traps
+- `references/publishing.md` — how to push this skill to GitHub without a token paste
+- `CHANGELOG.md` — what changed between versions
 - `references/version-1.1.md` — what changed from 1.0 and why
 
 ## Linkages

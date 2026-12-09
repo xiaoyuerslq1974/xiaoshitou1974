@@ -41,10 +41,16 @@ python scripts/verify_batch.py --dir "<notes>" --tier standard --pdf
 - `assets/note-template.md` — ten-section skeleton, including fiction adaptations
 - `assets/books-sample.json` — a trimmed working book record
 - `references/book-json-schema.md` — every field, with writing guidance
-- `references/gutenberg-workflow.md` — text sourcing and the three common traps
+- `references/gutenberg-workflow.md` — text sourcing, integrity audit, heading vocabulary
+- `references/publishing.md` — how to update the GitHub copy without pasting a token
+- `CHANGELOG.md` — version history (v1.0 → v1.1)
 - `references/version-1.1.md` — what changed from 1.0 and why
 - `references/version-1.0.md` — original baseline note
 - `scripts/build_notes.py`, `scripts/verify_batch.py`, `scripts/md_to_html.py`
+
+## Version history
+
+See `CHANGELOG.md`. Current: **v1.1.1** (2026-12-09) — fiction support, two tiers, chapter locators, machine-checked quotes, batch pipeline.
 
 ## Trigger phrases
 

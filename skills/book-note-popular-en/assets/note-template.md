@@ -5,6 +5,7 @@
 > Author: Name  
 > First published: YYYY  
 > Reading level: A / B / C  
+> Tier: standard (1,750–2,250 words, 10 quotes) / deep (2,800–3,600 words, 12–15 quotes)  
 > Text used: Project Gutenberg eBook #NNNN
 ---
 
@@ -29,6 +30,10 @@
 ## 5. Chapter Map: Follow the Book's Own Order, Not Just the "Highlights"
 
 (One line per chapter in original order. Use "Core chapter (chew slowly) / Close read / Background" labels — **no star ratings**. A table works well.)
+
+(**Long books** — over 30 chapters: group rows by part, or five chapters per row, and say so in the first column, e.g. `Ch. 12–16`. Keep the book's own order; never reorder by interest.)
+
+(**Headings differ in every edition**: `I. TITLE` (Treasure Island), bare `I.` (The Time Machine), bare `1` (Twenty Years After), `CHAPTER ONE` spelled out (Little Women), titled sections with no chapter word (Dr Jekyll). Read the actual headings; do not infer them from a regex. See `references/gutenberg-workflow.md` §5b.)
 
 | Chapter | In one line | Reading suggestion |
 |---|---|---|
@@ -78,3 +83,13 @@
 - **Section 5** maps plot beats to chapters (or to parts for long novels); a 30-chapter book can be grouped five at a time as long as the order is the book's own.
 - **Section 7** must name what has aged: imperial assumptions, racial language, gender norms, class snobbery — stated plainly, then weighed against what the book still does well.
 - **Section 8** wants a modern parallel a reader will recognise (a feed, a fandom, a family business) plus one later book or film that answers it.
+
+---
+
+## Before you write (five-minute audit)
+
+- Word count plausible for the work? (novella 20k–35k, Victorian novel 150k–250k)
+- Chapter count matches the known structure, and the last 200 characters are a real ending?
+- One work in the file, not an omnibus or a collection?
+- Two copies of the same title in the folder? Keep the longer, cleaner one.
+- Edition carries inline footnote numbers (`[546]`)? Never quote a sentence that contains one.
