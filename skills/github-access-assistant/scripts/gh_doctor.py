@@ -243,7 +243,10 @@ def main():
     t = report["token"]
     if t["status"] == 200:
         print(f"    token from {t['source']}: {t['login']}")
-        print(f"    scopes: {t['scopes'] or '(fine-grained token, no classic scopes)'}")
+        scopes = t["scopes"]
+        print(f"    scopes: {scopes}" if scopes else
+              "    scopes: not reported in headers (device-flow and fine-grained tokens often omit it; "
+              "trust the repo permission check below)")
     elif t["source"]:
         print(f"    token from {t['source']} rejected: {t['error']}")
     else:

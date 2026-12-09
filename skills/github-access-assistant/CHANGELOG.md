@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.0.2 — 2026-12-09
+
+- `gh_doctor.py` no longer prints "(fine-grained token, no classic scopes)" for a device-flow
+  token that simply omits the `x-oauth-scopes` header: it now says the header was not reported
+  and points at the repo permission check, which is the fact that matters.
+
 ## v2.0.1 — 2026-12-09
 
 Bug found by using it, ten minutes after v2.0 shipped.
