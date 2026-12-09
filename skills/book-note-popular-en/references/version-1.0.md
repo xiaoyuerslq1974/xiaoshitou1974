@@ -1,5 +1,7 @@
 # Plain-English Reading Notes · Version 1.0 Note
 
+> **Superseded by `version-1.1.md` (2026-12-09).** Kept as the original baseline record: v1.0 described a single nonfiction book written by hand; v1.1 adds fiction, tiers, chapter locators, quote gating and the batch pipeline.
+
 > Established: 2026-12-08
 > Baseline sample: an English nonfiction classic (Fei Xiaotong's *From the Soil* served as the structural reference for the Chinese edition)
 > Purpose: the standard template and quality baseline for batch-converting an English reading list into plain-English guides.

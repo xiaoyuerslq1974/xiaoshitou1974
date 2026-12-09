@@ -1,0 +1,111 @@
+{
+  "_note": "Trimmed illustration of one book record. See references/book-json-schema.md for the full field list; real records carry 10 quotes and every chapter.",
+  "books": [
+    {
+      "title": "The Great Gatsby",
+      "cn": "了不起的盖茨比",
+      "stem": "The Great Gatsby-reading-notes-plain",
+      "author": "F. Scott Fitzgerald",
+      "year": "1925",
+      "text_used": "Project Gutenberg eBook #64317",
+      "difficulty": "B",
+      "file": "The Great Gatsby(了不起的盖茨比).txt",
+      "quote_head": "Ten Lines Worth Remembering",
+      "one_para": [
+        "A young man rents a small house next to a mansion on Long Island, and discovers that his neighbour is a mysterious millionaire who gives enormous parties for a woman he lost five years earlier. The story is told by the neighbour, Nick, who watches, is included, and finally judges."
+      ],
+      "author_ctx": [
+        "F. Scott Fitzgerald (1896–1940) grew up in Minnesota, went to Princeton, and became famous at twenty-three with This Side of Paradise. He married Zelda Sayre, lived expensively in New York and Paris, and wrote this novel in France in 1924, at the height of the Jazz Age he is often credited with naming.",
+        "The novel sold poorly on publication in 1925 and was largely forgotten until the 1950s, when it was reprinted for soldiers and then taken up by schools. Its reputation now rests on a very small book — about fifty thousand words — that manages to contain a whole society."
+      ],
+      "chain": [
+        [
+          "Nick arrives.",
+          "He moves to West Egg, has a cousin named Daisy across the bay, and is invited to dinner with her and her husband Tom Buchanan. Tom is rich, brutal and unfaithful; Daisy is charming and restless."
+        ],
+        [
+          "The green light.",
+          "Nick sees his neighbour stretching his arms towards a light at the end of Daisy’s dock. We do not yet know who he is, and the withheld information is the engine of the first third."
+        ],
+        [
+          "The parties.",
+          "Gatsby’s mansion fills with guests who do not know him. The parties are magnificent, anonymous, and slightly desperate; nobody is invited, everybody comes."
+        ]
+      ],
+      "concepts": [
+        [
+          "Old money and new money",
+          "Tom’s family has always had it; Gatsby has recently acquired it. The distinction is social rather than financial, and it cannot be bought."
+        ],
+        [
+          "West Egg and East Egg",
+          "Two peninsulas, two kinds of wealth. West Egg is the arriviste side; East Egg is the inherited side. The bay between them is the novel’s geography of class."
+        ],
+        [
+          "The green light",
+          "Daisy’s dock light, and the object of Gatsby’s reach. By the end it has become a general image of longing rather than a particular woman."
+        ],
+        [
+          "The American dream",
+          "The belief that effort and self-invention will be rewarded. Gatsby is its embodiment and its refutation: he did everything right and still cannot be accepted."
+        ]
+      ],
+      "chapters": [
+        [
+          "1",
+          "Nick moves to West Egg; dinner with the Buchanans; the green light",
+          "Core chapter",
+          "Establishes the narrator, the class map, and the withheld hero"
+        ],
+        [
+          "2",
+          "The valley of ashes; Tom’s mistress; the apartment party",
+          "Close read",
+          "The other America; note how quickly the tone sours"
+        ],
+        [
+          "3",
+          "The first party; Nick meets Gatsby; the library scene",
+          "Core chapter",
+          "The novel’s best set piece; gossip, jazz, and a man nobody knows"
+        ]
+      ],
+      "quotes": [
+        [
+          "In my younger and more vulnerable years my father gave me some advice that I’ve been turning over in my mind ever since.",
+          "Ch. 1",
+          "The narrator’s whole character in one sentence: he is still trying to live up to advice"
+        ],
+        [
+          "“Whenever you feel like criticizing anyone,” he told me, “just remember that all the people in this world haven’t had the advantages that you’ve had.",
+          "Ch. 1",
+          "The advice is generous and also a way of never judging anyone, which is Nick’s problem"
+        ],
+        [
+          "Reserving judgements is a matter of infinite hope.",
+          "Ch. 1",
+          "The most quoted line about the narrator, and a warning about him"
+        ]
+      ],
+      "right": [
+        "The social observation is exact: the parties, the guest list, the shirts, the way money sounds in a voice.",
+        "The structure is elegant. Information is withheld and released so that the reader’s understanding keeps changing."
+      ],
+      "push": [
+        "Daisy is seen from outside almost entirely; she is a symbol of what Gatsby wants rather than a person with her own claims.",
+        "The novel’s sympathy is reserved for its rich characters; Myrtle and George Wilson are casualties with almost no interiority."
+      ],
+      "today": [
+        "The novel is a precise account of a particular kind of self-invention that the internet has made ordinary: the curated self, built for an audience, maintained at great cost, and liable to collapse when someone looks closely."
+      ],
+      "questions": [
+        "Is Nick a reliable narrator? Find one place where his sympathy distorts what he reports.",
+        "What does Gatsby actually want — Daisy, the past, or the status she represents?"
+      ],
+      "howto": [
+        "Read it in two sittings: chapters 1–5, then 6–9. The break makes the change of temperature visible.",
+        "Keep track of who is watching whom. Almost every scene has an audience, and that is the book’s subject."
+      ]
+    }
+  ]
+}

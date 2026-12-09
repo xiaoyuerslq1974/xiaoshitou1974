@@ -1,41 +1,67 @@
 # book-note-popular-en
 
-A WorkBuddy skill that rewrites research-style reading notes into a **plain-English reader's guide** for students and general readers. It is the English counterpart of `book-note-popular`, carrying the same 1.0 ten-section architecture with China-specific examples swapped for general-reader ones.
+A WorkBuddy skill that turns English classics — novels and nonfiction — into **plain-English reader's guides** ("Plain Edition" reading notes). English counterpart of `book-note-popular`, carrying the same ten-section architecture, with a batch production line added in v1.1.
 
 ## What it produces
 
-For each nonfiction book, a three-file set under `reading-notes-plain/`:
+For each book, a three-file set:
 
-- `.md` — the editable source
+- `.md` — editable source
 - `.html` — styled, browser-readable page
-- `.pdf` — print-ready and shareable
+- `.pdf` — print-ready, shareable
+
+Two tiers: **standard** (1,800–2,200 words, 10 golden lines, 7–10 pages) and **deep** (2,800–3,600 words, 12–15 lines, 12–16 pages).
 
 ## The ten sections
 
-1. The Book in One Paragraph (Read This First)
-2. Author and Context: What Kind of Book Is This, and Who Wrote It
-3. Five-Minute Read: The One Causal Chain Behind the Whole Book
-4. Core Concepts Dictionary (Plain English + Everyday Examples)
-5. Chapter Map: Follow the Book's Own Order, Not Just the "Highlights"
-6. The N Lines Worth Remembering (Verbatim, Safe to Quote)
-7. What the Book Gets Right — and Where to Push Back
-8. When a Classic Meets Today: Making It Live
-9. After Reading: A Few Questions to Sit With
-10. How to Read This Book (A Suggested Path)
+1. The Book in One Paragraph
+2. Author and Context
+3. Five-Minute Read — the causal chain
+4. Core Concepts Dictionary (for fiction: cast and motifs)
+5. Chapter Map — no star ratings
+6. The N Lines Worth Remembering — verbatim + locator
+7. What It Gets Right / Where to Push Back
+8. When a Classic Meets Today
+9. After Reading — open questions
+10. How to Read This Book — skim / deep paths
+
+## Batch pipeline
+
+```
+python scripts/build_notes.py books_a.json --src "<texts>" --out "<notes>" --dry-run
+python scripts/build_notes.py books_a.json --src "<texts>" --out "<notes>"
+python scripts/verify_batch.py --dir "<notes>" --tier standard --pdf
+```
+
+`build_notes.py` compares every `[Original]` line against the source text after normalization (markup, dashes, curly quotes, punctuation, case) and skips any book that fails — a batch cannot silently ship an invented quote. `verify_batch.py` then checks the ten sections, density bands, banned phrasing, tables, and the PDF text layer.
 
 ## Files
 
-- `SKILL.md` — the skill definition (frontmatter, purpose, architecture, decisions, workflow, checklist)
-- `assets/note-template.md` — blank ten-section skeleton
-- `references/version-1.0.md` — version 1.0 note and lineage
-- `scripts/md_to_html.py` — stdlib-only md → HTML converter; list items containing `[Original]` render as golden-line cards
-
-## Design principles
-
-- Verbatim quotes only, always with a page number; paraphrases never posed as originals
-- Plain English over jargon; no test-prep framing; no workflow traces in the output
-- Reader-friendly, print-ready, and consistent across a batch of books
+- `SKILL.md` — skill definition (modes, tiers, decisions, workflow, checklist)
+- `assets/note-template.md` — ten-section skeleton, including fiction adaptations
+- `assets/books-sample.json` — a trimmed working book record
+- `references/book-json-schema.md` — every field, with writing guidance
+- `references/gutenberg-workflow.md` — text sourcing and the three common traps
+- `references/version-1.1.md` — what changed from 1.0 and why
+- `references/version-1.0.md` — original baseline note
+- `scripts/build_notes.py`, `scripts/verify_batch.py`, `scripts/md_to_html.py`
 
 ## Trigger phrases
 
-"make a plain-English version of this book", "turn these notes into a guide a student can read", "plain-English reading notes", "reader-friendly book guide".
+English: "plain-English reading notes", "make a student edition of this book", "batch English classics notes".
+中文: 英文通俗版读书笔记、英文版导读笔记、世界名著英文笔记、按标准版做下一批。
+
+## 中文说明
+
+这是一个 WorkBuddy 技能包：把英文名著（小说与非虚构）做成面向学生和普通读者的「通俗版导读笔记」，每本产出 md / html / pdf 三件套。
+
+- **两种规格**：标准版 1750–2250 词、10 条金句、7–10 页；深度版 2800–3600 词、12–15 条、12–16 页。
+- **十节结构**：一段话总览 → 作者与背景 → 五分钟因果链 → 核心词/人物词典 → 章节地图 → 值得记住的句子 → 站得住与可商榷 → 经典与当下 → 读后问题 → 怎么读这本书。
+- **引文铁律**：每条 `[Original]` 都与 Gutenberg 原文做归一化逐字比对，对不上就整本不生成，避免编造引文。
+- **批量流水线**：`books_a.json` 写内容 → `build_notes.py` 出三件套 → `verify_batch.py` 查结构、密度与 PDF 文字层。
+
+安装：把本目录放到 `~/.workbuddy/skills/book-note-popular-en/`（或克隆到本地后用技能市场导入）。依赖只有 Python 3 标准库；PDF 由本机 Chrome/Edge 无头模式打印。
+
+## License
+
+MIT — see `LICENSE`.

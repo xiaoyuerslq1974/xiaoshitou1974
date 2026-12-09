@@ -1,7 +1,11 @@
-# *Book Title* — Reading Notes (Plain Edition)
+# *Book Title*
 
-> By Author Name | A reader-friendly guide for students and general readers
+**中文书名 · Plain Edition Reading Notes**
 
+> Author: Name  
+> First published: YYYY  
+> Reading level: A / B / C  
+> Text used: Project Gutenberg eBook #NNNN
 ---
 
 ## 1. The Book in One Paragraph (Read This First)
@@ -34,10 +38,10 @@
 
 ## 6. The N Lines Worth Remembering (Verbatim, Safe to Quote)
 
-(Use this exact format for each line. [Original] must be verbatim from the verified text, with the book page number; the gloss is in plain English. List items containing [Original] auto-render as quote cards.)
+(Use this exact format for each line. [Original] must be verbatim from the verified text, with the chapter locator *(Ch. N)* (or a page number if you are working from a paginated edition); the gloss is in plain English. List items containing [Original] auto-render as quote cards.)
 
-1. [Original] "verbatim quote here" (p. XX) — (one plain-English gloss, saying why it matters)
-2. [Original] "verbatim quote here" (p. XX) — (one plain-English gloss)
+1. [Original] "verbatim quote here" *(Ch. N)* — (one plain-English gloss, saying why it matters)
+2. [Original] "verbatim quote here" *(Ch. N)* — (one plain-English gloss)
 
 (Optionally add a "textual appreciation" note here, e.g. "The author's prose is worth reading aloud — notice the rhythm and the metaphors, and how an argument can also be beautiful.")
 
@@ -64,3 +68,13 @@
 - **Skim path**: short on time? Read section 1 "The Book in One Paragraph" and section 3 "Five-Minute Read" and you're done.
 - **Deep path**: want to go deeper? Read the concept dictionary and chapter map (sections 4–5) in order, then savour the golden lines in section 6.
 - (Optional: revisit the causal chain after each chapter, re-read the golden lines, etc.)
+
+---
+
+## If the book is fiction
+
+- **Section 4** becomes a cast-and-motifs dictionary: the five or six names, places, and recurring objects a reader must keep straight, each with a one-line identity and why it carries weight.
+- **Section 3** stays a causal chain, not a plot summary: each beat should read "because X, Y becomes possible".
+- **Section 5** maps plot beats to chapters (or to parts for long novels); a 30-chapter book can be grouped five at a time as long as the order is the book's own.
+- **Section 7** must name what has aged: imperial assumptions, racial language, gender norms, class snobbery — stated plainly, then weighed against what the book still does well.
+- **Section 8** wants a modern parallel a reader will recognise (a feed, a fandom, a family business) plus one later book or film that answers it.

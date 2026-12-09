@@ -1,100 +1,119 @@
 ---
 name: book-note-popular-en
-description: Rewrite nonfiction reading notes into a plain-English reader's guide for students and general readers, following the 1.0 ten-section structure and producing md/html/pdf three-file deliverables. Use when the user says "make a plain-English version of this book", "turn these notes into a guide a student can read", "rewrite reading notes for a general audience", "plain-English reading notes", "reader-friendly book guide", or "导读笔记 in English". Trigger words: plain English, student edition, reader's guide, rewrite reading notes, readable notes.
+description: Produce plain-English reader's guides ("Plain Edition" reading notes) for English classics — fiction and nonfiction — following the 1.0 ten-section architecture, with verbatim quote verification against Project Gutenberg texts, and md/html/pdf three-file output. Supports single-book drafting and JSON-driven batch production (100-book reading lists). Use when the user says "make a plain-English version of this book", "English plain reading notes", "turn these notes into a guide a student can read", "batched English classics notes", or in Chinese "英文通俗版读书笔记", "英文版导读笔记", "世界名著英文笔记", "把这本书做成英文通俗版", "按标准版做下一批". Trigger words: plain English, student edition, reader's guide, plain edition, English reading notes, 英文通俗版, 英文导读.
 agent_created: true
 ---
 
-# Plain-English Reading Notes (1.0 Architecture)
+# Plain-English Reading Notes (v1.1)
 
 ## Purpose
 
-Turn research-style reading notes (whole-book recap / concept map / argument check / verified-text notes) into a **reader-friendly study guide** for students and general readers. The goal is a balance of "understand the book, can use it, and enjoy reading it" — neither a test-prep cram sheet nor a graduate-seminar commentary.
+Turn an English classic — novel, memoir, essay collection, or work of popular nonfiction — into a **reader-friendly study guide** for students and general readers. The target balance: "understand the book, can use it, and enjoy reading it" — neither a test-prep cram sheet nor a graduate-seminar commentary.
 
-This architecture was refined over four rounds using an English nonfiction sample and locked as **version 1.0** on 2026-12-08. It is the standard template for batch-converting a reading list into plain-English guides.
+Two operating modes:
+
+- **Single-book mode**: draft one guide by hand against the template (best for the first book of a new genre, or a book with unusual structure).
+- **Batch mode**: drive a reading list through per-book JSON + `scripts/build_notes.py`, which renders md → html → pdf and refuses to emit a book whose quotes do not match the source text. This is how the 100-book list is produced.
 
 ## Preconditions
 
-- Work from a **verified authoritative text** where possible (scholarly edition, publisher text, or Project Gutenberg). Quotes must be word-for-word reliable. If the only source is a paraphrase, treat it as paraphrase — never pass it off as the author's original words.
-- Confirm the output directory (default: `reading-notes-plain/` under the project root).
-- One book per file, named `BookTitle-reading-notes-plain.md`.
+- Work from a **verified text**: Project Gutenberg plain text, a publisher text, or a scholarly edition. Quotes must be word-for-word.
+- For batch work, the source `.txt` files live in one folder and each book's JSON records the exact filename.
+- Output: one three-file set per book, named `BookTitle-reading-notes-plain.{md,html,pdf}`.
+- **Sanity-check the text before writing** — see `references/gutenberg-workflow.md`. Half-texts, omnibus volumes, and chapter-count mismatches are the most common cause of a wasted draft.
+
+## Two Output Tiers
+
+| Tier | Words | Golden lines | PDF pages | Use |
+|---|---|---|---|---|
+| **Standard** (`标准版`) | 1,750–2,250 | 10 | 7–10 | Default for a 100-book batch; one book per sitting |
+| **Deep** (`深度版`) | 2,800–3,600 | 12–15 | 12–16 | Flagship titles, first book of a series, or on request |
+
+Both tiers use the same ten sections. Only density changes: the deep tier gets longer context paragraphs, more concept entries, and richer "when a classic meets today" material.
 
 ## The 1.0 Architecture: Ten-Section Template
 
 | No. | Section | Role | Key points |
 |---|---|---|---|
-| 1 | The Book in One Paragraph (Read This First) | Give the skeleton up front | One paragraph states the book's answer and its logic, so the reader knows whether it is worth reading |
-| 2 | Author and Context: What Kind of Book Is This, and Who Wrote It | Set the scene | Author, writing background, field/era backdrop; flag that core concepts are *ideal types*, not stereotypes |
-| 3 | Five-Minute Read: The One Causal Chain Behind the Whole Book | The logic chain | One causal chain strings the whole book together; mark the backbone chapters |
-| 4 | Core Concepts Dictionary (Plain English + Everyday Examples) | Make concepts concrete | Each term gets a plain-English gloss and a life example or analogy |
-| 5 | Chapter Map: Follow the Book's Own Order, Not Just the "Highlights" | Reading route | One line per chapter in original order; **no star ratings** — use "Core chapter / Close read / Background" |
-| 6 | The N Lines Worth Remembering (Verbatim, Safe to Quote) | Golden lines | Verbatim quote + book page number + one plain-English gloss; list items containing [Original] auto-render as quote cards |
-| 7 | What the Book Gets Right — and Where to Push Back | Strengths + limits | State the value, then flag the boundaries, to build a sense of critical distance |
-| 8 | When a Classic Meets Today: Making It Live | Dialogue with today | Land the ideas in contemporary phenomena + literary cross-checks + further reading |
-| 9 | After Reading: A Few Questions to Sit With | Spark reflection | About 3 open questions; no field research or assignments required |
-| 10 | How to Read This Book (A Suggested Path) | Tiered routes | Skim path / deep path for readers with different backgrounds |
+| 1 | The Book in One Paragraph | Skeleton up front | State what the book is, the problem it poses, the answer it gives, and what the reader gains. 150–250 words |
+| 2 | Author and Context | Set the scene | Author, writing background, era; flag that the book's generalizations are *of their moment*, not eternal truth |
+| 3 | Five-Minute Read | The causal chain | One chain (A → B → C → D) that carries the whole book; mark the backbone chapters |
+| 4 | Core Concepts Dictionary | Make it concrete | Plain-English gloss + life example. For fiction, treat names, places, and recurring motifs as the "concepts" |
+| 5 | Chapter Map | Reading route | One line per chapter in original order; **no star ratings** — use Core chapter / Close read / Background |
+| 6 | The N Lines Worth Remembering | Golden lines | Verbatim quote + locator + one plain-English gloss; `[Original]` list items auto-render as quote cards |
+| 7 | What the Book Gets Right / Where to Push Back | Value + critical distance | Say what it does well, then flag the blind spots (empire, gender, class, science) without moralising |
+| 8 | When a Classic Meets Today | Dialogue with today | Land it in a contemporary phenomenon + a literary cross-check + 1–2 further-reading titles |
+| 9 | After Reading | Spark reflection | 3 open questions; no assignments, no exam prompts |
+| 10 | How to Read This Book | Tiered routes | Skim path / deep path |
 
-The blank skeleton is in `assets/note-template.md`.
+Blank skeleton: `assets/note-template.md`.
 
-## Key Design Decisions (must follow when rewriting)
+## Key Design Decisions (must follow)
 
-1. **Verbatim iron rule**: every "Original" line must be taken word-for-word from the verified text, with a book page number. Never invent a quote or dress up a paraphrase as one.
-2. **Check scholarly summaries**: when a scholar's label (e.g. "cultural lag") is not the author's own wording, do not pass the label off as a quote — use the author's own sentence instead.
-3. **No test-prep framing**: no "book report", "essay prompt", "will be on the exam", "high-frequency topic", or "guaranteed full marks" language.
-4. **No workflow traces**: no OCR, collation notes, PDF page order, archive links, or self-check lines in the output.
-5. **Plain English, not jargon**: remove academic jargon; if a technical term is unavoidable, explain it immediately with an everyday example. Keep sentences readable.
-6. **Textual appreciation**: add a "read it aloud" style cue so readers feel the rhythm and craft of the prose.
-7. **Dialogue with today**: use contemporary phenomena to make the classic land, and give 1–2 further-reading titles.
-8. **Lead with the summary**: drop any "this edition was prepared for..." editor's note; open directly with "The Book in One Paragraph" + a reading prompt.
-9. **Three-file format**: md (source) + html (browser reading) + pdf (print and share).
+1. **Verbatim iron rule, machine-checked.** Every `[Original]` line must appear in the source text after normalization (see below). `build_notes.py` blocks a book if any quote fails — do not hand-wave a failure by editing the quote until it passes; fix it against the actual text.
+2. **Quote normalization** (applied to both quote and source): strip `_`/`*` markup; unify en/em dashes to `--` then collapse `--` to `-`; drop straight and curly quotes/apostrophes; drop `, . ! ? ; :`; collapse whitespace; lowercase. This exists because Gutenberg text wraps lines and mixes typographic conventions — it does **not** license paraphrase. Word order and wording must still match.
+3. **Locator by chapter, not page.** Plain-text sources have no page numbers: use `*(Ch. 4)*`. Use `(p. 123)` only when working from a paginated edition.
+4. **No test-prep framing**: no "book report", "essay prompt", "will be on the exam", "high-frequency topic".
+5. **No workflow traces**: no OCR, collation, page-order, archive-link, or self-check lines in the output. The `Text used:` header line is the single allowed provenance note.
+6. **Plain English, not jargon**: explain any unavoidable term with an everyday example on first use.
+7. **Textual appreciation**: add a "read it aloud" cue so readers feel rhythm and craft, not just plot.
+8. **Dialogue with today**: contemporary phenomenon + literary cross-check + further reading.
+9. **Historical honesty for older books**: name the dated attitudes (imperialism in Haggard, racial language in Twain, gender norms in Alcott) in section 7 rather than silently editing them out — a guide that hides this teaches the wrong lesson.
+10. **Three-file format**: md (source), html (browser), pdf (print/share).
 
 ## Workflow
 
-### 1. Read the source notes
-Read the verified-text notes in full. Extract: positioning, logic chain, core concepts, verified quotes, chapter structure, and evaluation. Copy every golden line verbatim from the verified text and check the page number.
+### A. Single-book mode
 
-### 2. Write against the ten-section template
-- Copy `assets/note-template.md` as the skeleton and fill section by section.
-- Rewrite in plain English; pair each term with a life example.
-- Use `references/version-1.0.md` to calibrate the tone (richer than a summary, never academic).
-- After drafting, regex-check: no leftover workflow words ("OCR", "collation", "archive", "self-check"); no test-prep framing ("exam", "essay prompt", "book report").
+1. Read the source text (or the verified research notes) in full; extract positioning, chain, concepts, chapter structure, and candidate quotes.
+2. Copy `assets/note-template.md`; fill section by section in plain English.
+3. Generate HTML and PDF:
+```
+python scripts/md_to_html.py "Book-reading-notes-plain.md" "Book-reading-notes-plain.html" --title "Book · Plain Edition"
+"$CHROME" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="out.pdf" "file:///.../Book-reading-notes-plain.html"
+```
+4. Verify with `scripts/verify_batch.py`, then present md/html/pdf.
 
-### 3. Generate the HTML
-```
-python scripts/md_to_html.py "BookTitle-reading-notes-plain.md" "BookTitle-reading-notes-plain.html" --title "BookTitle · Plain Edition"
-```
-(The script sits in the skill's `scripts/` folder; pure standard library, no packages needed.)
+### B. Batch mode
 
-### 4. Generate the PDF (headless browser)
-Any headless Chrome/Edge build can print HTML to PDF. Example:
+1. **Audit the texts** — chapter count, completeness, single-work vs omnibus (see `references/gutenberg-workflow.md`).
+2. **Write one JSON per batch of books** (5–10 books per file is comfortable) following `references/book-json-schema.md`. Keep quote strings exactly as they appear in the source, minus line breaks.
+3. **Build**:
 ```
-CHROME="/path/to/chrome"            # or msedge.exe on Windows
-OUT="./reading-notes-plain/BookTitle-reading-notes-plain.pdf"
-"$CHROME" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="$OUT" "file://./reading-notes-plain/BookTitle-reading-notes-plain.html"
+python scripts/build_notes.py books_a.json books_b.json --src "D:/.../世界名著英文版" --out "D:/.../读书笔记英文版"
 ```
-Verify page count and text layer with pypdfium2: `len(PdfDocument(f))` and a non-empty `get_textpage().get_text_range()` on page 1.
-
-### 5. Present and archive
-Use present_files to show the HTML (interactive preview) + PDF (print-ready) together. For a fixed version, keep a three-file snapshot plus a version note under `reading-notes-plain/versions/vX.X/`.
+   - `--dry-run` checks quotes and word counts only, writes nothing.
+   - `--no-pdf` skips PDF for a fast text pass.
+   - A failing book prints `[QUOTE FAIL]` with the offending locator and is skipped; every other book still builds.
+4. **Verify the batch**: `python scripts/verify_batch.py --dir "D:/.../读书笔记英文版"`.
+5. **Update the reading-list file** (`精选书单-100本.md`): mark the batch done, keep a running count so the next session knows where it stopped.
 
 ## Quality Checklist
 
-- [ ] Ten sections present (section count may flex by book, but summary / author-context / fast read / dictionary / golden lines / evaluation / dialogue-with-today are required)
-- [ ] Every "Original" line is verbatim from the verified text, with a book page number
-- [ ] No test-prep framing (book report / essay prompt / exam language)
-- [ ] No workflow traces (OCR / collation / archive / self-check)
-- [ ] Plain English throughout, jargon explained on first use
-- [ ] Chapter map has no star ratings, uses "Core chapter / Close read / Background"
-- [ ] HTML tables and quote cards render correctly; PDF text layer is present
-- [ ] md/html/pdf three-file set is complete
+- [ ] Ten sections present (fuzzy-matched headings; all ten required in batch mode)
+- [ ] Golden-line count inside the tier band; every line has a locator (`*(Ch. N)*` or `(p. N)`)
+- [ ] Every golden line passes normalized verbatim check against the source
+- [ ] Word count inside the tier band (1,750–2,250 standard / 2,800–3,600 deep; `verify_batch.py` allows a 100-word tolerance)
+- [ ] No test-prep framing; no workflow traces
+- [ ] Chapter map has no star ratings, uses Core chapter / Close read / Background
+- [ ] At least two tables (concepts, chapter map) render; quote cards render
+- [ ] PDF has a text layer and a page count inside the tier band
+- [ ] Dated attitudes named in section 7, not scrubbed
+- [ ] md/html/pdf three-file set complete; filename stem consistent
 
 ## Resources
 
-- `scripts/md_to_html.py`: md → styled HTML (generic script, custom title supported)
-- `assets/note-template.md`: ten-section plain-English skeleton
-- `references/version-1.0.md`: version 1.0 note (positioning, structure, design decisions, lineage)
+- `scripts/build_notes.py` — JSON → md → html → pdf batch builder with quote gating
+- `scripts/verify_batch.py` — structural + density + PDF checks over a finished batch
+- `scripts/md_to_html.py` — md → styled HTML (stdlib only; `[Original]` items become quote cards)
+- `assets/note-template.md` — ten-section skeleton (fiction notes included)
+- `assets/books-sample.json` — a minimal working book record
+- `references/book-json-schema.md` — every field, with writing guidance
+- `references/gutenberg-workflow.md` — text sourcing, integrity audit, common traps
+- `references/version-1.1.md` — what changed from 1.0 and why
 
 ## Linkages
 
-- Upstream: a verified authoritative text (scholarly edition / publisher text / Project Gutenberg) plus any prior research-style notes — this skill consumes them. If the source is a scan, verify quotes with OCR first; otherwise no OCR step is needed for standard English texts.
-- Output: the md/html/pdf three-file set under `reading-notes-plain/`
-- Versioning: after a draft is approved, archive a snapshot under `versions/vX.X/` as the baseline for batch work
+- Upstream: Project Gutenberg / publisher text; optional research-style notes if they exist. Scanned sources need OCR verification first (`scan-pdf-ocr`).
+- Sibling: `book-note-popular` (Chinese edition, same architecture).
+- Downstream: reading-list files track progress; the three-file sets go to the reader's library folder.
