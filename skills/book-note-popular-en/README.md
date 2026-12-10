@@ -1,6 +1,6 @@
 # book-note-popular-en
 
-A WorkBuddy skill that turns English classics — novels and nonfiction — into **plain-English reader's guides** ("Plain Edition" reading notes). English counterpart of `book-note-popular`, carrying the same ten-section architecture, with a batch production line added in v1.1.
+A WorkBuddy skill that turns English classics — novels and nonfiction — into **plain-English reader's guides** ("Plain Edition" reading notes). English counterpart of `book-note-popular`, carrying the same ten-section architecture, with a batch production line added in v1.1 and a repeatable 10–30-book quote pipeline in v1.2.
 
 ## What it produces
 
@@ -42,15 +42,18 @@ python scripts/verify_batch.py --dir "<notes>" --tier standard --pdf
 - `assets/books-sample.json` — a trimmed working book record
 - `references/book-json-schema.md` — every field, with writing guidance
 - `references/gutenberg-workflow.md` — text sourcing, integrity audit, heading vocabulary
+- `references/batch-quote-pipeline.md` — the 10–30-book quote pipeline (audit → locate → pool → clean → gate)
 - `references/publishing.md` — how to update the GitHub copy without pasting a token
-- `CHANGELOG.md` — version history (v1.0 → v1.1)
+- `CHANGELOG.md` — version history (v1.0 → v1.2)
+- `references/version-1.2.md` — what changed from 1.1 and why
 - `references/version-1.1.md` — what changed from 1.0 and why
 - `references/version-1.0.md` — original baseline note
 - `scripts/build_notes.py`, `scripts/verify_batch.py`, `scripts/md_to_html.py`
+- `scripts/audit_texts.py`, `scripts/locate_quotes.py`, `scripts/check_quotes.py`, `scripts/clean_quote_pool.py` — the quote pipeline stages
 
 ## Version history
 
-See `CHANGELOG.md`. Current: **v1.1.1** (2026-12-09) — fiction support, two tiers, chapter locators, machine-checked quotes, batch pipeline.
+See `CHANGELOG.md`. Current: **v1.2.0** (2026-12-10) — repeatable batch quote pipeline, text-integrity/abridgement audit, four reusable stdlib scripts, word-count rescue guidance.
 
 ## Trigger phrases
 
@@ -65,6 +68,7 @@ English: "plain-English reading notes", "make a student edition of this book", "
 - **十节结构**：一段话总览 → 作者与背景 → 五分钟因果链 → 核心词/人物词典 → 章节地图 → 值得记住的句子 → 站得住与可商榷 → 经典与当下 → 读后问题 → 怎么读这本书。
 - **引文铁律**：每条 `[Original]` 都与 Gutenberg 原文做归一化逐字比对，对不上就整本不生成，避免编造引文。
 - **批量流水线**：`books_a.json` 写内容 → `build_notes.py` 出三件套 → `verify_batch.py` 查结构、密度与 PDF 文字层。
+- **大批次金句（v1.2）**：`audit_texts.py` 先验全本/防缩写本 → `locate_quotes.py` 把记忆名句还原成原文逐字句 → `clean_quote_pool.py` 去重 → `check_quotes.py` 预检 → 再 build。30 本一次过的经验见 `references/batch-quote-pipeline.md`。
 
 安装：把本目录放到 `~/.workbuddy/skills/book-note-popular-en/`（或克隆到本地后用技能市场导入）。依赖只有 Python 3 标准库；PDF 由本机 Chrome/Edge 无头模式打印。
 

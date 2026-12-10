@@ -4,7 +4,7 @@ description: Produce plain-English reader's guides ("Plain Edition" reading note
 agent_created: true
 ---
 
-# Plain-English Reading Notes (v1.1.1)
+# Plain-English Reading Notes (v1.2.0)
 
 ## Purpose
 
@@ -77,18 +77,18 @@ python scripts/md_to_html.py "Book-reading-notes-plain.md" "Book-reading-notes-p
 
 ### B. Batch mode
 
-1. **Audit the texts** — chapter count, completeness, single-work vs omnibus (see `references/gutenberg-workflow.md`).
-2. **Write one JSON per batch of books** (5–10 books per file is comfortable) following `references/book-json-schema.md`. Keep quote strings exactly as they appear in the source, minus line breaks.
-3. **Build**:
+1. **Audit the texts** — chapter count, completeness, single-work vs omnibus, and above all **abridgement** (see `references/gutenberg-workflow.md`; run `scripts/audit_texts.py`). An abridged "retold" edition hiding under the full title is the batch-killer.
+2. **Source the quotes from the text, never from memory** — see `references/batch-quote-pipeline.md`. The short version: write candidate lines → `scripts/locate_quotes.py` prints the real sentence → `scripts/clean_quote_pool.py` dedupes and caps → `scripts/check_quotes.py` gates. Only then build.
+3. **Write one JSON per batch of books** (5–10 books per file is comfortable) following `references/book-json-schema.md`. Keep quote strings exactly as they appear in the source, minus line breaks.
+4. **Build**:
 ```
 python scripts/build_notes.py books_a.json books_b.json --src "D:/.../世界名著英文版" --out "D:/.../读书笔记英文版"
 ```
    - `--dry-run` checks quotes and word counts only, writes nothing.
    - `--no-pdf` skips PDF for a fast text pass.
    - A failing book prints `[QUOTE FAIL]` with the offending locator and is skipped; every other book still builds.
-4. **Verify the batch**: `python scripts/verify_batch.py --dir "D:/.../读书笔记英文版"`.
-5. **Update the reading-list file** (`精选书单-100本.md`): mark the batch done, keep a running count so the next session knows where it stopped.
-
+5. **Verify the batch**: `python scripts/verify_batch.py --dir "D:/.../读书笔记英文版" --tier any --pdf`. Words inside the tier band are a warning, not a failure; if a whole batch lands light, add a substantive "why read it / who it's for" note to section 8 rather than padding.
+6. **Update the reading-list file** (`精选书单-100本.md`): mark the batch done, keep a running count so the next session knows where it stopped.
 ## Publishing
 
 The skill is public at `xiaoyuerslq1974/xiaoshitou1974` under `skills/book-note-popular-en/`.
@@ -117,14 +117,20 @@ and the GitHub subdirectory.
 
 - `scripts/build_notes.py` — JSON → md → html → pdf batch builder with quote gating
 - `scripts/verify_batch.py` — structural + density + PDF checks over a finished batch
+- `scripts/audit_texts.py` — batch text integrity audit: word count, chapter count, tail, abridgement detection
+- `scripts/locate_quotes.py` — famous-line → verbatim source sentence (difflib), for batch quote sourcing
+- `scripts/check_quotes.py` — normalized verbatim gate over a book JSON against source texts
+- `scripts/clean_quote_pool.py` — dedupe and cap a candidate quote pool to N per book
 - `scripts/md_to_html.py` — md → styled HTML (stdlib only; `[Original]` items become quote cards)
 - `assets/note-template.md` — ten-section skeleton (fiction notes included)
 - `assets/books-sample.json` — a minimal working book record
 - `references/book-json-schema.md` — every field, with writing guidance
 - `references/gutenberg-workflow.md` — text sourcing, integrity audit, heading vocabulary, common traps
+- `references/batch-quote-pipeline.md` — the 10–30-book quote pipeline: audit → famous-line locate → pool → clean → gate, with the abridged-edition trap
 - `references/publishing.md` — how to push this skill to GitHub without a token paste
 - `CHANGELOG.md` — what changed between versions
 - `references/version-1.1.md` — what changed from 1.0 and why
+- `references/version-1.2.md` — what changed from 1.1 and why
 
 ## Linkages
 

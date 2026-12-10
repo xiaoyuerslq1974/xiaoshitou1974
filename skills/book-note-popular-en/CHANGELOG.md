@@ -2,6 +2,37 @@
 
 All notable changes to this skill. Dates are local (Asia/Shanghai).
 
+## v1.2.0 — 2026-12-10
+
+A tooling release driven by the 30-book run (batches 5–7: Hardy/Eliot, American
+literature, Russian/French). The prose architecture did not change; what changed is
+how quotes are sourced and how texts are vetted, so a large batch survives in one pass.
+
+### Added
+- `scripts/audit_texts.py` — batch text integrity audit: word count, chapter count,
+  tail sample and abridgement detection (flag a "retold" edition hiding under a full
+  title before it poisons a whole batch).
+- `scripts/locate_quotes.py` — famous-line → verbatim source sentence via difflib.
+  Write the remembered line, get the real `REAL:` sentence back, copy that.
+- `scripts/check_quotes.py` — normalized verbatim pre-flight gate over a book JSON,
+  so quote failures are caught before the (slow) PDF build.
+- `scripts/clean_quote_pool.py` — dedupe a candidate pool and cap to N per book.
+- `references/batch-quote-pipeline.md` — the full 10–30-book quote procedure:
+  audit → locate → harvest → pool → clean → gate → build, with the abridged-edition
+  trap and the "never write a quote from memory" rule.
+- `references/version-1.2.md` — rationale and evidence.
+
+### Changed
+- `SKILL.md` batch workflow now points at the four new scripts and the pipeline
+  reference; verify step uses `--tier any --pdf` and explains that a low word count
+  is a warning, to be fixed with a substantive "why read it" note rather than padding.
+- `README.md` documents the pipeline scripts and the v1.2 stage order.
+
+### Evidence
+- 30 books (batches 5–7) shipped: 300 golden lines all passing the verbatim gate,
+  abridged *Anna Karenina* (31k words) detected and replaced with the full text
+  (350k words, 8 parts / 239 chapters), 70/70 passing final structural + PDF check.
+
 ## v1.1.1 — 2026-12-09
 
 Documentation and template pass, driven by the batch-2 text audit and by publishing the
