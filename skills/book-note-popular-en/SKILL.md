@@ -1,19 +1,20 @@
 ---
 name: book-note-popular-en
-description: Produce plain-English reader's guides ("Plain Edition" reading notes) for English classics — fiction and nonfiction — following the 1.0 ten-section architecture, with verbatim quote verification against Project Gutenberg texts, and md/html/pdf three-file output. Supports single-book drafting and JSON-driven batch production (100-book reading lists). Use when the user says "make a plain-English version of this book", "English plain reading notes", "turn these notes into a guide a student can read", "batched English classics notes", or in Chinese "英文通俗版读书笔记", "英文版导读笔记", "世界名著英文笔记", "把这本书做成英文通俗版", "按标准版做下一批". Trigger words: plain English, student edition, reader's guide, plain edition, English reading notes, 英文通俗版, 英文导读.
+description: Produce plain-English reader's guides ("Plain Edition" reading notes) for English classics — fiction and nonfiction — following the 1.0 ten-section architecture, with verbatim quote verification against Project Gutenberg texts, and md/html/pdf three-file output. Supports single-book drafting, JSON-driven batch production (100-book reading lists), non-novel genres (plays, poetry, philosophy), a full-library verification pass, and a searchable master-index deliverable. Use when the user says "make a plain-English version of this book", "English plain reading notes", "turn these notes into a guide a student can read", "batched English classics notes", "build a master index / reading index for my notes", or in Chinese "英文通俗版读书笔记", "英文版导读笔记", "世界名著英文笔记", "把这本书做成英文通俗版", "按标准版做下一批", "读书笔记总索引", "做一个索引库". Trigger words: plain English, student edition, reader's guide, plain edition, English reading notes, master index, 英文通俗版, 英文导读, 总索引.
 agent_created: true
 ---
 
-# Plain-English Reading Notes (v1.2.0)
+# Plain-English Reading Notes (v1.3.0)
 
 ## Purpose
 
 Turn an English classic — novel, memoir, essay collection, or work of popular nonfiction — into a **reader-friendly study guide** for students and general readers. The target balance: "understand the book, can use it, and enjoy reading it" — neither a test-prep cram sheet nor a graduate-seminar commentary.
 
-Two operating modes:
+Three operating modes:
 
 - **Single-book mode**: draft one guide by hand against the template (best for the first book of a new genre, or a book with unusual structure).
 - **Batch mode**: drive a reading list through per-book JSON + `scripts/build_notes.py`, which renders md → html → pdf and refuses to emit a book whose quotes do not match the source text. This is how the 100-book list is produced.
+- **Index/delivery mode**: once a library of notes exists, `scripts/build_master_index.py` turns the three-file sets into one self-contained, searchable HTML master index (plus a Markdown index), optionally assembling a shareable folder. See `references/genre-playbooks.md` §5.
 
 ## Preconditions
 
@@ -89,6 +90,27 @@ python scripts/build_notes.py books_a.json books_b.json --src "D:/.../世界名�
    - A failing book prints `[QUOTE FAIL]` with the offending locator and is skipped; every other book still builds.
 5. **Verify the batch**: `python scripts/verify_batch.py --dir "D:/.../读书笔记英文版" --tier any --pdf`. Words inside the tier band are a warning, not a failure; if a whole batch lands light, add a substantive "why read it / who it's for" note to section 8 rather than padding.
 6. **Update the reading-list file** (`精选书单-100本.md`): mark the batch done, keep a running count so the next session knows where it stopped.
+
+### C. Closing out a whole library
+
+When all batches are done (e.g. the full 100-book list):
+
+1. **Verify the entire folder, not just the last batch**:
+   `python scripts/verify_batch.py --dir "<notes>" --tier any --pdf`. Require every
+   book to pass (100/100). A failure means a missing file or a bad build.
+2. **Build the master index** so readers have a front door:
+   ```
+   python scripts/build_master_index.py \
+     --group "中文精读=<dir>:*-读书笔记_OCR增强版.md" \
+     --group "英文通俗=<dir>:*-reading-notes-plain.md" \
+     --booklist "<dir>/精选书单-100本.md" --out "<share-folder>" --copy
+   ```
+   Produces `00_总索引.html` (offline, search + group filter) and `00_总索引.md`.
+   `--copy` assembles the three-file sets into numbered folders for zipping/sharing.
+3. **Genre & data checks**: for plays / poetry / philosophy, fill sections 3–5 per
+   `references/genre-playbooks.md`; before the final build, run its data-quality
+   trap table (Chinese in English fields, `a/an` typos, filename mismatch, key case).
+
 ## Publishing
 
 The skill is public at `xiaoyuerslq1974/xiaoshitou1974` under `skills/book-note-popular-en/`.
@@ -111,7 +133,10 @@ and the GitHub subdirectory.
 - [ ] At least two tables (concepts, chapter map) render; quote cards render
 - [ ] PDF has a text layer and a page count inside the tier band
 - [ ] Dated attitudes named in section 7, not scrubbed
+- [ ] Non-novel genres: plays map by Act/Scene, poetry by poem/canto, philosophy by argument + term glossary (see `genre-playbooks.md`)
+- [ ] No data-quality trap: no Chinese in an English field, no `a/an` typos, `file` matches a real source, all required keys present, key case consistent
 - [ ] md/html/pdf three-file set complete; filename stem consistent
+- [ ] (library close-out) whole folder passes `verify_batch.py --tier any --pdf`; master index built and every index link resolves
 
 ## Resources
 
@@ -121,16 +146,19 @@ and the GitHub subdirectory.
 - `scripts/locate_quotes.py` — famous-line → verbatim source sentence (difflib), for batch quote sourcing
 - `scripts/check_quotes.py` — normalized verbatim gate over a book JSON against source texts
 - `scripts/clean_quote_pool.py` — dedupe and cap a candidate quote pool to N per book
+- `scripts/build_master_index.py` — scan note folders → self-contained searchable HTML index + Markdown index; `--copy` assembles a shareable library
 - `scripts/md_to_html.py` — md → styled HTML (stdlib only; `[Original]` items become quote cards)
 - `assets/note-template.md` — ten-section skeleton (fiction notes included)
 - `assets/books-sample.json` — a minimal working book record
 - `references/book-json-schema.md` — every field, with writing guidance
 - `references/gutenberg-workflow.md` — text sourcing, integrity audit, heading vocabulary, common traps
 - `references/batch-quote-pipeline.md` — the 10–30-book quote pipeline: audit → famous-line locate → pool → clean → gate, with the abridged-edition trap
+- `references/genre-playbooks.md` — plays / poetry / philosophy section guidance, golden-line pool v2 filters, data-quality trap table, full-library verification, master-index deliverable
 - `references/publishing.md` — how to push this skill to GitHub without a token paste
 - `CHANGELOG.md` — what changed between versions
 - `references/version-1.1.md` — what changed from 1.0 and why
 - `references/version-1.2.md` — what changed from 1.1 and why
+- `references/version-1.3.md` — what changed from 1.2 and why
 
 ## Linkages
 

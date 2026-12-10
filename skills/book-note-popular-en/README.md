@@ -1,6 +1,6 @@
 # book-note-popular-en
 
-A WorkBuddy skill that turns English classics — novels and nonfiction — into **plain-English reader's guides** ("Plain Edition" reading notes). English counterpart of `book-note-popular`, carrying the same ten-section architecture, with a batch production line added in v1.1 and a repeatable 10–30-book quote pipeline in v1.2.
+A WorkBuddy skill that turns English classics — novels and nonfiction — into **plain-English reader's guides** ("Plain Edition" reading notes). English counterpart of `book-note-popular`, carrying the same ten-section architecture, with a batch production line added in v1.1, a repeatable 10–30-book quote pipeline in v1.2, and non-novel genres + a searchable master index in v1.3.
 
 ## What it produces
 
@@ -35,6 +35,19 @@ python scripts/verify_batch.py --dir "<notes>" --tier standard --pdf
 
 `build_notes.py` compares every `[Original]` line against the source text after normalization (markup, dashes, curly quotes, punctuation, case) and skips any book that fails — a batch cannot silently ship an invented quote. `verify_batch.py` then checks the ten sections, density bands, banned phrasing, tables, and the PDF text layer.
 
+## Master index (delivery)
+
+When a library of notes exists, build one searchable entry point over it:
+
+```
+python scripts/build_master_index.py \
+  --group "中文精读=<dir>:*-读书笔记_OCR增强版.md" \
+  --group "英文通俗=<dir>:*-reading-notes-plain.md" \
+  --booklist "<dir>/精选书单-100本.md" --out "<share-folder>" --copy
+```
+
+Emits `00_总索引.html` (single file, offline, search + group filter) and `00_总索引.md`; `--copy` assembles the md/html/pdf sets into numbered folders so the result is a ready-to-share library.
+
 ## Files
 
 - `SKILL.md` — skill definition (modes, tiers, decisions, workflow, checklist)
@@ -43,17 +56,20 @@ python scripts/verify_batch.py --dir "<notes>" --tier standard --pdf
 - `references/book-json-schema.md` — every field, with writing guidance
 - `references/gutenberg-workflow.md` — text sourcing, integrity audit, heading vocabulary
 - `references/batch-quote-pipeline.md` — the 10–30-book quote pipeline (audit → locate → pool → clean → gate)
+- `references/genre-playbooks.md` — plays/poetry/philosophy writing, pool-v2 filters, data-quality traps, full-library verification, master index
 - `references/publishing.md` — how to update the GitHub copy without pasting a token
-- `CHANGELOG.md` — version history (v1.0 → v1.2)
+- `CHANGELOG.md` — version history (v1.0 → v1.3)
+- `references/version-1.3.md` — what changed from 1.2 and why
 - `references/version-1.2.md` — what changed from 1.1 and why
 - `references/version-1.1.md` — what changed from 1.0 and why
 - `references/version-1.0.md` — original baseline note
 - `scripts/build_notes.py`, `scripts/verify_batch.py`, `scripts/md_to_html.py`
 - `scripts/audit_texts.py`, `scripts/locate_quotes.py`, `scripts/check_quotes.py`, `scripts/clean_quote_pool.py` — the quote pipeline stages
+- `scripts/build_master_index.py` — self-contained searchable HTML + Markdown index over a note library
 
 ## Version history
 
-See `CHANGELOG.md`. Current: **v1.2.0** (2026-12-10) — repeatable batch quote pipeline, text-integrity/abridgement audit, four reusable stdlib scripts, word-count rescue guidance.
+See `CHANGELOG.md`. Current: **v1.3.0** (2026-12-10) — non-novel genre playbooks (plays/poetry/philosophy), golden-line pool-v2 filters, data-quality trap table, full-library verification, and a self-contained searchable master index (`build_master_index.py`).
 
 ## Trigger phrases
 
@@ -69,6 +85,8 @@ English: "plain-English reading notes", "make a student edition of this book", "
 - **引文铁律**：每条 `[Original]` 都与 Gutenberg 原文做归一化逐字比对，对不上就整本不生成，避免编造引文。
 - **批量流水线**：`books_a.json` 写内容 → `build_notes.py` 出三件套 → `verify_batch.py` 查结构、密度与 PDF 文字层。
 - **大批次金句（v1.2）**：`audit_texts.py` 先验全本/防缩写本 → `locate_quotes.py` 把记忆名句还原成原文逐字句 → `clean_quote_pool.py` 去重 → `check_quotes.py` 预检 → 再 build。30 本一次过的经验见 `references/batch-quote-pipeline.md`。
+- **非小说类型（v1.3）**：戏剧按幕/场（人物当"概念"讲）、诗歌按篇/卷、哲学与政经按论点链 + 术语表；冷门译本/戏剧/思想类改用原文佳句池。见 `references/genre-playbooks.md`。
+- **收官与总索引（v1.3）**：整库跑一遍 `verify_batch.py --tier any --pdf` 全通过后，用 `build_master_index.py` 生成可搜索的单文件 HTML 总索引（`00_总索引.html`）+ Markdown 索引，`--copy` 还可把三件套整理成可直接分享的文件夹。数据质量陷阱（中文混入英文字段、a/an 笔误、文件名不符等）见同一文档的陷阱表。
 
 安装：把本目录放到 `~/.workbuddy/skills/book-note-popular-en/`（或克隆到本地后用技能市场导入）。依赖只有 Python 3 标准库；PDF 由本机 Chrome/Edge 无头模式打印。
 

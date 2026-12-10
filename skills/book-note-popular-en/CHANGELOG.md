@@ -2,6 +2,37 @@
 
 All notable changes to this skill. Dates are local (Asia/Shanghai).
 
+## v1.3.0 — 2026-12-10
+
+A scope-and-delivery release driven by finishing the 100-book list (batches 8–10:
+European classics, drama, thought) and building a master index for the whole
+library. The ten-section architecture and both tiers are unchanged.
+
+### Added
+- `scripts/build_master_index.py` — turn one or more note folders into a single
+  self-contained, searchable HTML master index (+ Markdown index); `--copy`
+  assembles a shareable library folder. Pure stdlib. Verified on the real
+  180-item library (40 CN + 40 POP + 100 EN).
+- `references/genre-playbooks.md` — sections 3/4/5 for plays (Act/Scene,
+  cast-as-concepts), poetry (per-poem rows), philosophy/political economy
+  (argument chain + term glossary); the golden-line **pool-v2 filter**; a
+  data-quality trap table; full-library verification; the master-index deliverable.
+- `references/version-1.3.md` — rationale and evidence.
+
+### Changed
+- `SKILL.md`: new **Index/delivery mode**; new workflow **C. Closing out a whole
+  library**; resources and quality checklist extended (non-novel, data traps,
+  library close-out).
+- `references/batch-quote-pipeline.md`: harvest stage now points at the pool-v2
+  filter and the play/poetry/philosophy case.
+- `README.md`: third mode, index script, new reference.
+
+### Evidence
+- Full library of 100 English books passed `verify_batch.py --tier any --pdf`
+  as 100/100 after batches 8–10.
+- Master index: 180 items, 140 three-format links all resolving; 502 files,
+  35 MB assembled.
+
 ## v1.2.0 — 2026-12-10
 
 A tooling release driven by the 30-book run (batches 5–7: Hardy/Eliot, American

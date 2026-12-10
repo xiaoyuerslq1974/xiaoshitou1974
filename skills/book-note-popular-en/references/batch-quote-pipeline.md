@@ -86,6 +86,13 @@ Harvest tips learned the hard way:
 - A candidate is only usable if you can say, in one line, *why it matters* — if you
   cannot, it is not a golden line, it is just a sentence.
 
+For plays, poetry, and philosophical/translated works — where remembered famous
+lines rarely survive the verbatim gate — start from a harvested pool rather than
+memory, and apply the fuller **pool-v2 filter** (drop headings, dialogue, front/back
+matter, stage directions; keep the 40–300 char window) in `genre-playbooks.md` §2.
+For plays you will usually hand-pick a few short attributed lines instead, then
+re-check them with `check_quotes.py`.
+
 ### Stage 3 — dedupe and cap (`clean_quote_pool.py`)
 
 Pools over-collect: the same sentence twice, or a short line that is a prefix of a longer
