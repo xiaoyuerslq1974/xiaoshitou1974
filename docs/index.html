@@ -233,10 +233,29 @@
     body{background:#fff;}
     .get{page-break-inside:avoid;}
   }
+
+  /* ---------- language switch ---------- */
+  .langsw{
+    position:fixed; top:18px; right:22px; z-index:60; display:flex; gap:2px;
+    background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px;
+    box-shadow:0 2px 12px rgba(16,24,40,.07);
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+  }
+  .langsw a{
+    font-size:12.5px; line-height:1.7; padding:2px 13px; border-radius:999px;
+    color:var(--ink3); text-decoration:none; letter-spacing:.02em; transition:.15s;
+  }
+  .langsw a.on{background:var(--blue); color:#fff; font-weight:600;}
+  .langsw a:not(.on):hover{color:var(--ink); background:#f4f6fa;}
+  @media (max-width:640px){
+    .langsw{top:10px; right:10px; padding:2px;}
+    .langsw a{font-size:11.5px; padding:2px 10px;}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="langsw"><a class="on" href="./">中文</a><a href="en.html">EN</a></div>
 
   <header class="hero">
     <span class="kicker">读 书 笔 记 库</span>
@@ -322,7 +341,7 @@
       <span class="diff dA">A</span> 入门，高中可读
       <span class="diff dB">B</span> 进阶，四级上下
       <span class="diff dC">C</span> 深读，需要些耐心
-      <button class="toggle-all" type="button" id="toggleAll">全部收起</button>
+      <button class="toggle-all" type="button" id="toggleAll" data-collapse="全部收起" data-expand="全部展开">全部收起</button>
     </div>
 <details class="cat" open>
 <summary><span>大家小书 · 精读</span><span class="cnt">40 本 · 按主题</span></summary>
@@ -470,7 +489,7 @@
 <li><span class="idx">66</span><span class="nm">卡拉马佐夫兄弟<em>The Brothers Karamazov</em></span><span class="diff dC">C</span></li>
 <li><span class="idx">67</span><span class="nm">包法利夫人<em>Madame Bovary</em></span><span class="diff dC">C</span></li>
 <li><span class="idx">68</span><span class="nm">高老头<em>Father Goriot</em></span><span class="diff dB">B</span></li>
-<li><span class="idx">69</span><span class="nm">欧也妮·葛朗台 Eugénie<em>Grandet</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">69</span><span class="nm">欧也妮·葛朗台<em>Eugénie Grandet</em></span><span class="diff dB">B</span></li>
 <li><span class="idx">70</span><span class="nm">红与黑<em>The Red and the Black</em></span><span class="diff dC">C</span></li>
 </ul></div>
 <div class="grp"><h5>第8批 · 欧陆其他与古代<i>10</i></h5><ul class="blist">
@@ -537,7 +556,7 @@
     var cats = [].slice.call(document.querySelectorAll('details.cat'));
     var anyOpen = cats.some(function(d){ return d.open; });
     cats.forEach(function(d){ d.open = !anyOpen; });
-    btn.textContent = anyOpen ? '全部展开' : '全部收起';
+    btn.textContent = anyOpen ? (btn.dataset.expand||'展开') : (btn.dataset.collapse||'收起');
   });
 })();
 </script>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Notes Library · 180 Classic Reading Guides</title>
+<meta name="description" content="180 reading guides to Chinese classics and world literature. Every quoted passage checked word for word against the source. One PDF per book, plus a searchable index that tracks what you have read.">
+<meta property="og:title" content="Reading Notes Library · 180 Classic Reading Guides">
+<meta property="og:description" content="40 Chinese close readings, 40 plain-Chinese editions, 100 world classics. Verified quotes, one PDF per book, searchable index.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+  :root{
+    --ink:#14181f; --ink2:#3d4653; --ink3:#6b7684; --line:#e6e9ef;
+    --bg:#fbfcfd; --card:#ffffff;
+    --blue:#2563eb; --violet:#7c3aed; --cyan:#0891b2; --amber:#b45309;
+    --soft-blue:#eff4ff; --soft-violet:#f5f0ff; --soft-cyan:#ecfbfe;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink);
+    line-height:1.75; font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:0 24px 80px;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 40px; border-bottom:1px solid var(--line);}
+  .kicker{
+    display:inline-block; font-size:12px; letter-spacing:.16em; color:var(--blue);
+    background:var(--soft-blue); padding:5px 12px; border-radius:999px; font-weight:600;
+  }
+  h1{
+    font-size:clamp(30px,5.2vw,44px); line-height:1.28; letter-spacing:-.02em;
+    font-weight:700; margin:20px 0 18px;
+  }
+  h1 em{font-style:normal; color:var(--blue);}
+  .lede{font-size:17px; color:var(--ink2); max-width:36em;}
+
+  /* ---------- stats ---------- */
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; margin:40px 0 8px;
+  }
+  .stat{background:var(--card); padding:20px 16px; text-align:center;}
+  .stat b{display:block; font-size:26px; line-height:1.2; letter-spacing:-.02em;}
+  .stat span{display:block; font-size:12px; color:var(--ink3); margin-top:6px; letter-spacing:.04em;}
+
+  /* ---------- section ---------- */
+  section{padding:52px 0 0;}
+  h2{
+    font-size:20px; letter-spacing:-.01em; margin-bottom:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h2::before{
+    content:""; width:3px; height:18px; border-radius:2px; background:var(--blue);
+  }
+  .sub{color:var(--ink3); font-size:14px; margin-bottom:24px;}
+
+  /* ---------- collection cards ---------- */
+  .cols{display:grid; gap:16px;}
+  .col{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:22px 24px 20px; position:relative; overflow:hidden;
+  }
+  .col::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px;}
+  .col.c1::before{background:var(--blue);}
+  .col.c2::before{background:var(--violet);}
+  .col.c3::before{background:var(--cyan);}
+  .col h3{font-size:17px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .chip{
+    font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px;
+    letter-spacing:.03em; vertical-align:middle;
+  }
+  .c1 .chip{background:var(--soft-blue); color:var(--blue);}
+  .c2 .chip{background:var(--soft-violet); color:var(--violet);}
+  .c3 .chip{background:var(--soft-cyan); color:var(--cyan);}
+  .col p{font-size:14.5px; color:var(--ink2); margin-top:10px;}
+  .samples{
+    margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);
+    font-size:13px; color:var(--ink3); line-height:2;
+  }
+  .samples b{color:var(--ink2); font-weight:600;}
+
+  /* ---------- features ---------- */
+  .feats{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .feat{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px;
+  }
+  .feat h4{font-size:14.5px; margin-bottom:6px;}
+  .feat p{font-size:13.5px; color:var(--ink3); line-height:1.7;}
+  .num{
+    font-size:11px; font-weight:700; color:var(--blue); letter-spacing:.1em;
+    display:block; margin-bottom:4px;
+  }
+
+  /* ---------- steps ---------- */
+  .steps{counter-reset:s; display:grid; gap:12px;}
+  .step{
+    counter-increment:s; position:relative; padding-left:44px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 20px 16px 56px;
+  }
+  .step::before{
+    content:counter(s); position:absolute; left:18px; top:16px;
+    width:24px; height:24px; border-radius:50%;
+    background:var(--soft-blue); color:var(--blue);
+    font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+  .step b{display:block; font-size:14.5px; margin-bottom:2px;}
+  .step span{font-size:13.5px; color:var(--ink3);}
+
+  /* ---------- get ---------- */
+  .get{
+    margin-top:52px; background:linear-gradient(160deg,#f7f9ff,#f2f6ff);
+    border:1px solid #dce6fb; border-radius:16px; padding:30px 28px;
+    text-align:center;
+  }
+  .get h2{justify-content:center; margin-bottom:10px;}
+  .get h2::before{display:none;}
+  .get p{font-size:14px; color:var(--ink2); margin-bottom:18px;}
+  .btn{
+    display:inline-block; background:var(--blue); color:#fff; text-decoration:none;
+    padding:12px 26px; border-radius:10px; font-weight:600; font-size:14.5px;
+    box-shadow:0 6px 18px rgba(37,99,235,.22);
+  }
+  .code{
+    margin-top:16px; font-size:13px; color:var(--ink2);
+  }
+  .code b{
+    display:inline-block; background:#fff; border:1px solid #d7e0f5;
+    padding:3px 12px; border-radius:6px; letter-spacing:.12em; color:var(--blue);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+
+  .repo-line{margin-top:10px;}
+  .repo-line a{color:var(--blue); text-decoration:none; border-bottom:1px solid #c7d7f8;}
+  .repo-line a:hover{border-bottom-color:var(--blue);}
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:56px; padding-top:24px; border-top:1px solid var(--line);
+    font-size:13px; color:var(--ink3); line-height:1.9;
+  }
+
+
+  /* ---------- chips line ---------- */
+  .tags-line{display:flex; flex-wrap:wrap; gap:8px; margin-top:24px;}
+  .tags-line span{
+    background:var(--card); border:1px solid var(--line); color:var(--ink3);
+    font-size:12.5px; padding:4px 11px; border-radius:999px; letter-spacing:.02em;
+  }
+
+  /* ---------- catalog ---------- */
+  .cat{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    margin-bottom:10px; overflow:hidden;
+  }
+  .cat summary{
+    list-style:none; cursor:pointer; padding:15px 20px;
+    display:flex; align-items:center; gap:10px;
+    font-size:15px; font-weight:600; letter-spacing:-.01em;
+    transition:background .15s;
+  }
+  .cat summary:hover{background:#fafbfd;}
+  .cat summary::-webkit-details-marker{display:none;}
+  .cat summary .cnt{
+    font-size:12px; font-weight:400; color:var(--ink3);
+    letter-spacing:.04em; margin-left:2px;
+  }
+  .cat summary::after{
+    content:"⌄"; color:#a8b2c0; font-size:13px; line-height:1;
+    margin-left:auto; padding-left:6px;
+    transform:translateY(-2px); transition:transform .2s;
+  }
+  .cat[open] summary::after{transform:rotate(180deg) translateY(2px);}
+  .cat[open] summary{border-bottom:1px solid var(--line);}
+  .cat-body{padding:6px 20px 18px;}
+  .grp{margin-top:16px;}
+  .grp h5{
+    font-size:12.5px; font-weight:600; color:var(--ink3); letter-spacing:.06em;
+    margin-bottom:4px; display:flex; align-items:center; gap:7px;
+  }
+  .grp h5 i{
+    font-style:normal; font-size:10.5px; color:#9aa4b2;
+    background:#f2f4f8; padding:1px 6px; border-radius:4px; letter-spacing:0;
+  }
+  .blist{list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:0 26px;}
+  .blist li{
+    display:flex; align-items:baseline; gap:8px;
+    font-size:13.5px; color:var(--ink2); line-height:1.6;
+    padding:5px 0; border-bottom:1px dotted #f0f2f6;
+  }
+  .blist li .idx{
+    color:#b3bcc8; font-size:11px; min-width:22px;
+    font-variant-numeric:tabular-nums;
+  }
+  .blist li .nm{flex:1;}
+  .blist li .nm em{font-style:normal; color:var(--ink3); font-size:12px; margin-left:7px;}
+  .diff{
+    font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px;
+    letter-spacing:.05em; flex-shrink:0; align-self:center;
+  }
+  .dA{background:#e8f7ee; color:#177a45;}
+  .dB{background:#fdf3e4; color:#9a5c0d;}
+  .dC{background:#fdeceb; color:#a92d29;}
+  .note{font-size:13.5px; color:var(--ink3); line-height:1.8; margin-bottom:12px;}
+  .flat{font-size:13px; color:var(--ink2); line-height:2.1;}
+  .legend{
+    display:flex; gap:16px; flex-wrap:wrap; align-items:center;
+    font-size:12px; color:var(--ink3); margin-bottom:16px;
+  }
+  .toggle-all{
+    margin-left:auto; background:transparent; border:1px solid var(--line);
+    color:var(--ink3); font-size:12px; padding:3px 12px; border-radius:999px;
+    cursor:pointer; font-family:inherit; transition:.15s;
+  }
+  .toggle-all:hover{color:var(--blue); border-color:#c7d7f8; background:var(--soft-blue);}
+  .legend b{font-weight:600; color:var(--ink2);}
+
+  @media (max-width:640px){
+    .wrap{padding:0 18px 60px;}
+    .hero{padding:44px 0 32px;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .blist{grid-template-columns:1fr; gap:0;}
+    .get{padding:26px 20px;}
+    body{font-size:15.5px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .get{page-break-inside:avoid;}
+  }
+
+  /* ---------- language switch ---------- */
+  .langsw{
+    position:fixed; top:18px; right:22px; z-index:60; display:flex; gap:2px;
+    background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px;
+    box-shadow:0 2px 12px rgba(16,24,40,.07);
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+  }
+  .langsw a{
+    font-size:12.5px; line-height:1.7; padding:2px 13px; border-radius:999px;
+    color:var(--ink3); text-decoration:none; letter-spacing:.02em; transition:.15s;
+  }
+  .langsw a.on{background:var(--blue); color:#fff; font-weight:600;}
+  .langsw a:not(.on):hover{color:var(--ink); background:#f4f6fa;}
+  @media (max-width:640px){
+    .langsw{top:10px; right:10px; padding:2px;}
+    .langsw a{font-size:11.5px; padding:2px 10px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="langsw"><a href="./">中文</a><a class="on" href="en.html">EN</a></div>
+
+  <header class="hero">
+    <span class="kicker">R E A D I N G &nbsp; N O T E S &nbsp; L I B R A R Y</span>
+    <h1>180 classic reading guides,<br>in a library you can <em>search and tick off</em></h1>
+    <p class="lede">
+      Half Chinese humanities classics, half world literature. Each guide is written to be read
+      <em>before</em> the book — what it argues, who is speaking, how it gets there — and every
+      quoted passage is checked word for word against the source text. One PDF per book, plus a
+      single index page for searching, filtering and keeping track.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><b>180</b><span>guides</span></div>
+      <div class="stat"><b>80</b><span>Chinese classics</span></div>
+      <div class="stat"><b>100</b><span>world classics</span></div>
+      <div class="stat"><b>PDF</b><span>one format</span></div>
+    </div>
+
+    <div class="tags-line">
+      <span>Every quote verified</span><span>One ten-part structure</span><span>Genre-aware, not formulaic</span><span>One PDF per book + index</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Three shelves</h2>
+    <p class="sub">The same 40 books written two ways: one to look things up in, one to read straight through.</p>
+
+    <div class="cols">
+
+      <div class="col c1">
+        <h3>Dajia Xiaoshu · Close Reading <span class="chip">40</span></h3>
+        <p>
+          Beijing Press's <em>Dajia Xiaoshu</em> series — Fei Xiaotong on rural China, Zhu Ziqing on the
+          classics, Gu Jiegang on how history is written, Wang Li on the rules of verse. Each small
+          volume is a doorway into a discipline, worked through chapter by chapter, with quoted
+          passages and page references. Dense, and built for looking things up.
+        </p>
+        <div class="samples">
+          <b>A few of them:</b> 乡土中国 · 经典常谈 · 红楼小讲 · 唐宋词欣赏 · 诗词格律概要 · 中国史学入门 · 佛教常识答问 · 敦煌学概论 · 训诂简论 · 谈美书简
+        </div>
+      </div>
+
+      <div class="col c2">
+        <h3>Plain-Chinese Edition <span class="chip">40</span></h3>
+        <p>
+          The same 40 books told differently: jargon unpacked, background filled in, and every
+          section landing on what a sentence actually means. Each one ends by answering a single
+          question — why this book is still worth reading today, and who it suits.
+        </p>
+        <div class="samples">
+          <b>Grouped into six themes:</b> History &amp; Historiography · Literature &amp; Appreciation ·
+          Fiction &amp; Characters · Language &amp; Writing · Religion &amp; Folklore · Culture &amp; the Arts
+        </div>
+      </div>
+
+      <div class="col c3">
+        <h3>English Classics <span class="chip">100</span></h3>
+        <p>
+          Bilingual guides to world literature, in ten themed batches, each book marked A / B / C for
+          difficulty. From <em>Alice in Wonderland</em> to <em>The Brothers Karamazov</em> — novels, plays,
+          poetry, philosophy — each read on its own terms rather than forced into one template.
+        </p>
+        <div class="samples">
+          <b>Ten batches:</b> Starter · Genre &amp; Adventure · Austen &amp; the Brontës · Dickens &amp; the Victorians ·
+          Hardy &amp; Eliot · American Literature · Russian &amp; French · Continental &amp; Ancient · Shakespeare &amp; Drama · Thought &amp; Essays
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>How to use it</h2>
+    <p class="sub">Don't start at the beginning. 180 books front to back is how you quit.</p>
+
+    <div class="steps">
+      <div class="step"><b>Open the index, pick three</b><span>Filter by theme, difficulty or batch, and choose the three you'll read this month. Three at a time beats thirty.</span></div>
+      <div class="step"><b>Guide first, then the book</b><span>Ten minutes to learn what problem the book is solving, and the text reads very differently afterwards.</span></div>
+      <div class="step"><b>Copy the key passages by hand</b><span>Writing a quoted line out once beats reading it ten times. It is also how you check whether a guide is trustworthy.</span></div>
+      <div class="step"><b>Tick it off</b><span>Click the circle on the index page and the book is marked read; the progress bar follows. Make it your own record, not someone else's trophy case.</span></div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <h2>The full list · 180 books</h2>
+    <p class="sub">Open any group to see every title, then download. No need to haul down a 36 MB archive first.</p>
+    <div class="legend">
+      <b>Difficulty:</b>
+      <span class="diff dA">A</span> starter, readable in high school
+      <span class="diff dB">B</span> intermediate, around CET-4
+      <span class="diff dC">C</span> deep, needs some patience
+      <button class="toggle-all" type="button" id="toggleAll" data-collapse="Collapse all" data-expand="Expand all">Collapse all</button>
+    </div>
+<details class="cat" open>
+<summary><span>Dajia Xiaoshu · Close Reading</span><span class="cnt">40 books · by theme</span></summary>
+<div class="cat-body">
+<p class="note" style="margin-bottom:6px">Titles are given in Chinese, as published — these are Chinese-language books.</p>
+<div class="grp"><h5>History &amp; Historiography<i>9</i></h5><ul class="blist">
+<li><span>中国史学入门</span></li>
+<li><span>历代笔记概述</span></li>
+<li><span>史学遗产六讲</span></li>
+<li><span>史料与史学</span></li>
+<li><span>史籍举要</span></li>
+<li><span>司马迁</span></li>
+<li><span>天道与人文</span></li>
+<li><span>敦煌学概论</span></li>
+<li><span>笔祸史谈丛</span></li>
+</ul></div>
+<div class="grp"><h5>Literature &amp; Appreciation<i>10</i></h5><ul class="blist">
+<li><span>中国文学欣赏举隅</span></li>
+<li><span>唐宋词欣赏</span></li>
+<li><span>宋词赏析</span></li>
+<li><span>论雅俗共赏</span></li>
+<li><span>词学十讲</span></li>
+<li><span>词曲概论</span></li>
+<li><span>诗境浅说</span></li>
+<li><span>诗论</span></li>
+<li><span>诗词格律概要</span></li>
+<li><span>谈美书简</span></li>
+</ul></div>
+<div class="grp"><h5>Fiction &amp; Characters<i>7</i></h5><ul class="blist">
+<li><span>孔子的故事</span></li>
+<li><span>水浒传与中国社会</span></li>
+<li><span>红楼小讲</span></li>
+<li><span>红楼梦人物论</span></li>
+<li><span>西游记漫话</span></li>
+<li><span>金瓶梅人物</span></li>
+<li><span>鲁迅批判</span></li>
+</ul></div>
+<div class="grp"><h5>Language &amp; Writing<i>4</i></h5><ul class="blist">
+<li><span>文言津逮</span></li>
+<li><span>经典常谈</span></li>
+<li><span>训诂简论</span></li>
+<li><span>语言与文化</span></li>
+</ul></div>
+<div class="grp"><h5>Religion &amp; Folklore<i>4</i></h5><ul class="blist">
+<li><span>三生石上旧精魂</span></li>
+<li><span>佛教常识答问</span></li>
+<li><span>民俗与迷信</span></li>
+<li><span>汉化佛教与佛寺</span></li>
+</ul></div>
+<div class="grp"><h5>Culture &amp; the Arts<i>6</i></h5><ul class="blist">
+<li><span>中国古代衣食住行</span></li>
+<li><span>乡土中国</span></li>
+<li><span>我的杂学</span></li>
+<li><span>旧戏新谈</span></li>
+<li><span>梓翁说园</span></li>
+<li><span>野人献曝</span></li>
+</ul></div>
+</div></details>
+<details class="cat" open>
+<summary><span>Plain-Chinese Edition</span><span class="cnt">40 books · same titles</span></summary>
+<div class="cat-body">
+<p class="note">One-to-one with the 40 above, rewritten as a guide you can read straight through: jargon unpacked, background supplied, and every book ends by answering why it is still worth reading today and who it suits.</p>
+<p class="flat">三生石上旧精魂 · 中国古代衣食住行 · 中国史学入门 · 中国文学欣赏举隅 · 乡土中国 · 佛教常识答问 · 历代笔记概述 · 史学遗产六讲 · 史料与史学 · 史籍举要 · 司马迁 · 唐宋词欣赏 · 天道与人文 · 孔子的故事 · 宋词赏析 · 我的杂学 · 敦煌学概论 · 文言津逮 · 旧戏新谈 · 梓翁说园 · 民俗与迷信 · 水浒传与中国社会 · 汉化佛教与佛寺 · 笔祸史谈丛 · 红楼小讲 · 红楼梦人物论 · 经典常谈 · 西游记漫话 · 训诂简论 · 论雅俗共赏 · 词学十讲 · 词曲概论 · 诗境浅说 · 诗论 · 诗词格律概要 · 语言与文化 · 谈美书简 · 野人献曝 · 金瓶梅人物 · 鲁迅批判</p>
+</div></details>
+<details class="cat" open>
+<summary><span>English Classics</span><span class="cnt">100 books · 10 batches</span></summary>
+<div class="cat-body">
+<div class="grp"><h5>Batch 1 · Starter<i>10</i></h5><ul class="blist">
+<li><span class="idx">1</span><span class="nm">Pride and Prejudice<em>傲慢与偏见</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">2</span><span class="nm">Alice&#x27;s Adventures in Wonderland<em>爱丽丝漫游奇境</em></span><span class="diff dA">A</span></li>
+<li><span class="idx">3</span><span class="nm">Peter Pan<em>彼得·潘</em></span><span class="diff dA">A</span></li>
+<li><span class="idx">4</span><span class="nm">The Secret Garden<em>秘密花园</em></span><span class="diff dA">A</span></li>
+<li><span class="idx">5</span><span class="nm">Around the World in 80 Days<em>环游世界 80 天</em></span><span class="diff dA">A</span></li>
+<li><span class="idx">6</span><span class="nm">King Solomon&#x27;s Mines<em>所罗门王的宝藏</em></span><span class="diff dA">A</span></li>
+<li><span class="idx">7</span><span class="nm">The Adventures of Sherlock Holmes<em>福尔摩斯探案集</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">8</span><span class="nm">The Adventures of Tom Sawyer<em>汤姆索亚历险记</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">9</span><span class="nm">The Great Gatsby<em>了不起的盖茨比</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">10</span><span class="nm">Frankenstein<em>弗兰肯斯坦</em></span><span class="diff dB">B</span></li>
+</ul></div>
+<div class="grp"><h5>Batch 2 · Genre &amp; Adventure<i>10</i></h5><ul class="blist">
+<li><span class="idx">11</span><span class="nm">Treasure Island<em>金银岛</em></span><span class="diff dA">A</span></li>
+<li><span class="idx">12</span><span class="nm">Dr Jekyll and Mr Hyde<em>化身博士</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">13</span><span class="nm">The Time Machine<em>时间机器</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">14</span><span class="nm">The War of the Worlds<em>世界大战</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">15</span><span class="nm">The Wind in the Willows<em>柳林风声</em></span><span class="diff dA">A</span></li>
+<li><span class="idx">16</span><span class="nm">The Jungle Book<em>丛林之书</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">17</span><span class="nm">Gulliver&#x27;s Travels<em>格列佛游记</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">18</span><span class="nm">Little Women<em>小妇人</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">19</span><span class="nm">The Mysterious Island<em>神秘岛</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">20</span><span class="nm">Twenty Years After<em>二十年后</em></span><span class="diff dB">B</span></li>
+</ul></div>
+<div class="grp"><h5>Batch 3 · Austen &amp; the Brontës<i>10</i></h5><ul class="blist">
+<li><span class="idx">21</span><span class="nm">Jane Eyre<em>简·爱</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">22</span><span class="nm">Wuthering Heights<em>呼啸山庄</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">23</span><span class="nm">Emma<em>爱玛</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">24</span><span class="nm">Sense and Sensibility<em>理智与情感</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">25</span><span class="nm">Mansfield Park<em>曼斯菲尔德庄园</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">26</span><span class="nm">Northanger Abbey<em>诺桑觉寺</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">27</span><span class="nm">Persuasion<em>劝导</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">28</span><span class="nm">Dracula<em>德古拉</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">29</span><span class="nm">The Hound of the Baskervilles<em>巴斯克维尔猎犬</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">30</span><span class="nm">The Moonstone<em>月亮宝石</em></span><span class="diff dC">C</span></li>
+</ul></div>
+<div class="grp"><h5>Batch 4 · Dickens &amp; the Victorians<i>10</i></h5><ul class="blist">
+<li><span class="idx">31</span><span class="nm">Oliver Twist<em>雾都孤儿</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">32</span><span class="nm">A Tale of Two Cities<em>双城记</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">33</span><span class="nm">Great Expectations<em>远大前程</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">34</span><span class="nm">David Copperfield<em>大卫·科波菲尔</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">35</span><span class="nm">Vanity Fair<em>名利场</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">36</span><span class="nm">North and South<em>北方与南方</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">37</span><span class="nm">Cranford<em>克兰福德</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">38</span><span class="nm">The Woman in White<em>白衣女人</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">39</span><span class="nm">Adam Bede<em>亚当·比德</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">40</span><span class="nm">The Canterbury Tales<em>坎特伯雷故事</em></span><span class="diff dC">C</span></li>
+</ul></div>
+<div class="grp"><h5>Batch 5 · Hardy &amp; Eliot<i>10</i></h5><ul class="blist">
+<li><span class="idx">41</span><span class="nm">Middlemarch<em>米德尔马契</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">42</span><span class="nm">Tess of the d&#x27;Urbervilles<em>苔丝</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">43</span><span class="nm">Jude the Obscure<em>无名的裘德</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">44</span><span class="nm">The Return of the Native<em>还乡</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">45</span><span class="nm">The Mayor of Casterbridge<em>卡斯特桥市长</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">46</span><span class="nm">Barchester Towers<em>巴切斯特塔</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">47</span><span class="nm">The Last Chronicle of Barset<em>巴塞特最后的编年史</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">48</span><span class="nm">East Lynne<em>伊斯特林</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">49</span><span class="nm">The Ragged Trousered Philanthropists<em>破衣慈善家</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">50</span><span class="nm">The Mysteries of Udolpho<em>尤道弗的奥秘</em></span><span class="diff dC">C</span></li>
+</ul></div>
+<div class="grp"><h5>Batch 6 · American Literature<i>10</i></h5><ul class="blist">
+<li><span class="idx">51</span><span class="nm">Moby Dick<em>白鲸</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">52</span><span class="nm">The Scarlet Letter<em>红字</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">53</span><span class="nm">Adventures of Huckleberry Finn<em>哈克贝利·费恩历险记</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">54</span><span class="nm">Uncle Tom&#x27;s Cabin<em>汤姆叔叔的小屋</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">55</span><span class="nm">Martin Eden<em>马丁·伊登</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">56</span><span class="nm">The Call of the Wild<em>野性的呼唤</em></span><span class="diff dA">A</span></li>
+<li><span class="idx">57</span><span class="nm">Sister Carrie<em>嘉莉妹妹</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">58</span><span class="nm">The Titan<em>巨人</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">59</span><span class="nm">The Financier<em>金融家</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">60</span><span class="nm">Walden<em>瓦尔登湖</em></span><span class="diff dB">B</span></li>
+</ul></div>
+<div class="grp"><h5>Batch 7 · Russian &amp; French<i>10</i></h5><ul class="blist">
+<li><span class="idx">61</span><span class="nm">War and Peace<em>战争与和平</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">62</span><span class="nm">Anna Karenina<em>安娜·卡列尼娜</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">63</span><span class="nm">Crime and Punishment<em>罪与罚</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">64</span><span class="nm">The Idiot<em>白痴</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">65</span><span class="nm">Dead Souls<em>死魂灵</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">66</span><span class="nm">The Brothers Karamazov<em>卡拉马佐夫兄弟</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">67</span><span class="nm">Madame Bovary<em>包法利夫人</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">68</span><span class="nm">Father Goriot<em>高老头</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">69</span><span class="nm">Eugénie Grandet<em>欧也妮·葛朗台</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">70</span><span class="nm">The Red and the Black<em>红与黑</em></span><span class="diff dC">C</span></li>
+</ul></div>
+<div class="grp"><h5>Batch 8 · Continental &amp; Ancient<i>10</i></h5><ul class="blist">
+<li><span class="idx">71</span><span class="nm">Don Quixote<em>堂吉诃德</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">72</span><span class="nm">Faust<em>浮士德</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">73</span><span class="nm">The Sorrows of Young Werther<em>少年维特的烦恼</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">74</span><span class="nm">The Metamorphosis<em>变形记</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">75</span><span class="nm">The Divine Comedy<em>神曲</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">76</span><span class="nm">The Decameron<em>十日谈</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">77</span><span class="nm">The Hunchback of Notre Dame<em>巴黎圣母院</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">78</span><span class="nm">The Count of Monte Cristo<em>基督山伯爵</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">79</span><span class="nm">The Three Musketeers<em>三剑客</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">80</span><span class="nm">Aesop&#x27;s Fables<em>伊索寓言</em></span><span class="diff dA">A</span></li>
+</ul></div>
+<div class="grp"><h5>Batch 9 · Shakespeare &amp; Drama<i>10</i></h5><ul class="blist">
+<li><span class="idx">81</span><span class="nm">Hamlet<em>哈姆雷特</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">82</span><span class="nm">Macbeth<em>麦克白</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">83</span><span class="nm">King Lear<em>李尔王</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">84</span><span class="nm">Romeo and Juliet<em>罗密欧与朱丽叶</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">85</span><span class="nm">The Merchant of Venice<em>威尼斯商人</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">86</span><span class="nm">A Midsummer Night&#x27;s Dream<em>仲夏夜之梦</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">87</span><span class="nm">Othello<em>奥赛罗</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">88</span><span class="nm">The Tempest<em>暴风雨</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">89</span><span class="nm">Pygmalion<em>皮格马利翁</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">90</span><span class="nm">A Doll&#x27;s House<em>玩偶之家</em></span><span class="diff dB">B</span></li>
+</ul></div>
+<div class="grp"><h5>Batch 10 · Thought &amp; Essays<i>10</i></h5><ul class="blist">
+<li><span class="idx">91</span><span class="nm">Manifesto of the Communist Party<em>共产党宣言</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">92</span><span class="nm">Democracy in America<em>论美国的民主</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">93</span><span class="nm">The Wealth of Nations<em>国富论</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">94</span><span class="nm">Essays of Francis Bacon<em>培根随笔</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">95</span><span class="nm">沉思录 Meditations（马可·奥勒留）</span><span class="diff dB">B</span></li>
+<li><span class="idx">96</span><span class="nm">Meditations on First Philosophy<em>第一哲学沉思集</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">97</span><span class="nm">The Spirit of Laws<em>论法的精神</em></span><span class="diff dC">C</span></li>
+<li><span class="idx">98</span><span class="nm">The Pilgrim&#x27;s Progress<em>天路历程</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">99</span><span class="nm">Ben-Hur<em>宾虚</em></span><span class="diff dB">B</span></li>
+<li><span class="idx">100</span><span class="nm">The Golden Bough<em>金枝</em></span><span class="diff dC">C</span></li>
+</ul></div>
+</div></details>
+  </section>
+
+  <div class="get">
+    <h2>Download</h2>
+    <p>About 36 MB, all 180 as PDF. Unzip and open <em>00_总索引.html</em> — search, filtering and read-tracking all happen on that one page.</p>
+    <a class="btn" href="https://pan.baidu.com/netdisk/share?surl=32Spj0htU8Caaoc_hv6Kyg" target="_blank" rel="noopener">Download from Baidu Netdisk</a>
+    <div class="code">Code <b>sd77</b> ｜ permanent, no account needed</div>
+  </div>
+
+  <footer>
+    <p>180 guides ｜ 40 Chinese close readings + 40 plain-Chinese editions + 100 English classics ｜ all PDF, index included</p>
+    <p>Need just one book? Ask — no need to download the whole archive. Corrections welcome: a guide is a starting point, not a verdict.</p>
+    <p class="repo-line">How these were made, and where I nearly got it wrong:
+      <a href="article.html">making-of notes</a> (in Chinese)</p>
+    <p class="repo-line">The toolchain behind them (3 skills, pure Python standard library) lives on
+      <a href="https://github.com/xiaoyuerslq1974/xiaoshitou1974" target="_blank" rel="noopener">GitHub · xiaoshitou1974</a>
+    </p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('toggleAll');
+  if(!btn) return;
+  btn.addEventListener('click', function(){
+    var cats = [].slice.call(document.querySelectorAll('details.cat'));
+    var anyOpen = cats.some(function(d){ return d.open; });
+    cats.forEach(function(d){ d.open = !anyOpen; });
+    btn.textContent = anyOpen ? (btn.dataset.expand||'Expand all') : (btn.dataset.collapse||'Collapse all');
+  });
+})();
+</script>
+</body>
+</html>
