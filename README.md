@@ -6,6 +6,7 @@
 
 - 📚 笔记成品（PDF，180 份）：百度网盘，见下方
 - 🧰 生产工具（3 个技能）：就放在这个仓库里，clone 下来即可用
+- ✍️ [制作手记](https://xiaoyuerslq1974.github.io/xiaoshitou1974/article.html)：引文怎么逐字核、缩写本怎么揪出来、为什么最后只交 PDF
 
 ![索引页](docs/index.png)
 
