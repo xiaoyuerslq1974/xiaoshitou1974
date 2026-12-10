@@ -4,7 +4,7 @@ description: Produce plain-English reader's guides ("Plain Edition" reading note
 agent_created: true
 ---
 
-# Plain-English Reading Notes (v1.3.0)
+# Plain-English Reading Notes (v1.4.0)
 
 ## Purpose
 
@@ -14,7 +14,7 @@ Three operating modes:
 
 - **Single-book mode**: draft one guide by hand against the template (best for the first book of a new genre, or a book with unusual structure).
 - **Batch mode**: drive a reading list through per-book JSON + `scripts/build_notes.py`, which renders md → html → pdf and refuses to emit a book whose quotes do not match the source text. This is how the 100-book list is produced.
-- **Index/delivery mode**: once a library of notes exists, `scripts/build_master_index.py` turns the three-file sets into one self-contained, searchable HTML master index (plus a Markdown index), optionally assembling a shareable folder. See `references/genre-playbooks.md` §5.
+- **Index/delivery mode**: once a library of notes exists, `scripts/build_master_index.py` turns the three-file sets into one self-contained, searchable HTML master index (plus a Markdown index), with **tag filtering** (difficulty / batch category / Chinese theme) and **reading progress** (per-book read toggle persisted in the browser, live progress bar), optionally assembling a shareable folder. See `references/genre-playbooks.md` §5.
 
 ## Preconditions
 
@@ -101,11 +101,15 @@ When all batches are done (e.g. the full 100-book list):
 2. **Build the master index** so readers have a front door:
    ```
    python scripts/build_master_index.py \
-     --group "中文精读=<dir>:*-读书笔记_OCR增强版.md" \
-     --group "英文通俗=<dir>:*-reading-notes-plain.md" \
-     --booklist "<dir>/精选书单-100本.md" --out "<share-folder>" --copy
+     --group "中文精读=<dir>:*-读书笔记_OCR增强版.md:cn" \
+     --group "英文通俗=<dir>:*-reading-notes-plain.md:en" \
+     --booklist "<dir>/精选书单-100本.md" \
+     --cn-index "<dir>/大家小书-读书笔记总索引.md" \
+     --out "<share-folder>" --copy
    ```
-   Produces `00_总索引.html` (offline, search + group filter) and `00_总索引.md`.
+   Produces `00_总索引.html` (offline; search + group filter + tag chips + read-progress
+   bar with localStorage) and `00_总索引.md`. `--booklist` feeds difficulty/category
+   tags for English titles; `--cn-index` feeds theme tags for Chinese titles.
    `--copy` assembles the three-file sets into numbered folders for zipping/sharing.
 3. **Genre & data checks**: for plays / poetry / philosophy, fill sections 3–5 per
    `references/genre-playbooks.md`; before the final build, run its data-quality
@@ -137,6 +141,7 @@ and the GitHub subdirectory.
 - [ ] No data-quality trap: no Chinese in an English field, no `a/an` typos, `file` matches a real source, all required keys present, key case consistent
 - [ ] md/html/pdf three-file set complete; filename stem consistent
 - [ ] (library close-out) whole folder passes `verify_batch.py --tier any --pdf`; master index built and every index link resolves
+- [ ] (master index) every book carries its tags (difficulty/category for EN, theme for CN); read-progress toggle persists and the bar/percent update
 
 ## Resources
 
@@ -146,7 +151,7 @@ and the GitHub subdirectory.
 - `scripts/locate_quotes.py` — famous-line → verbatim source sentence (difflib), for batch quote sourcing
 - `scripts/check_quotes.py` — normalized verbatim gate over a book JSON against source texts
 - `scripts/clean_quote_pool.py` — dedupe and cap a candidate quote pool to N per book
-- `scripts/build_master_index.py` — scan note folders → self-contained searchable HTML index + Markdown index; `--copy` assembles a shareable library
+- `scripts/build_master_index.py` — scan note folders → self-contained searchable HTML index (tag filter + reading-progress bar) + Markdown index; `--copy` assembles a shareable library
 - `scripts/md_to_html.py` — md → styled HTML (stdlib only; `[Original]` items become quote cards)
 - `assets/note-template.md` — ten-section skeleton (fiction notes included)
 - `assets/books-sample.json` — a minimal working book record

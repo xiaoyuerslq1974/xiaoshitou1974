@@ -104,5 +104,21 @@ python scripts/verify_batch.py --dir "D:/.../读书笔记英文版" --tier any -
 
 When the library is complete, run `scripts/build_master_index.py` to turn the
 three-file sets into one self-contained, searchable HTML index (with a Markdown
-version and optional --copy library assembly). This is the "front door" readers
-actually use — see the script's docstring and `CHANGES`/README for the command.
+version and optional `--copy` library assembly). Beyond search and group tabs, the
+index carries:
+
+- **Tag filtering** — difficulty (A/B/C, colour-coded), batch category (from the
+  reading-list `## 第 N 批 · <category>` headers), and Chinese theme (from the
+  master index theme table, normalised to the six buckets). Tags come from
+  `--booklist` and `--cn-index`; a book with no match simply shows no tags.
+- **Reading progress** — each card has a read/unread toggle; state is stored in the
+  browser's `localStorage` (`reading-progress-v1`), so it persists per device with
+  no server. A live bar shows read / total / percent, and "unread only" filters the
+  grid. There is a "clear progress" reset.
+
+The Markdown index lists every book with its tags for plain-text browsing.
+
+Verification for the index itself: render it headless and check (1) progress bar and
+stat cards appear, (2) tag chips render per dimension, (3) toggling a few books
+updates the bar and strikes the cards. Data-level check: every book should carry its
+tags and author — zero untagged / zero authorless is the target.

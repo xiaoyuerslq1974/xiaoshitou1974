@@ -41,12 +41,14 @@ When a library of notes exists, build one searchable entry point over it:
 
 ```
 python scripts/build_master_index.py \
-  --group "中文精读=<dir>:*-读书笔记_OCR增强版.md" \
-  --group "英文通俗=<dir>:*-reading-notes-plain.md" \
-  --booklist "<dir>/精选书单-100本.md" --out "<share-folder>" --copy
+  --group "中文精读=<dir>:*-读书笔记_OCR增强版.md:cn" \
+  --group "英文通俗=<dir>:*-reading-notes-plain.md:en" \
+  --booklist "<dir>/精选书单-100本.md" \
+  --cn-index "<dir>/大家小书-读书笔记总索引.md" \
+  --out "<share-folder>" --copy
 ```
 
-Emits `00_总索引.html` (single file, offline, search + group filter) and `00_总索引.md`; `--copy` assembles the md/html/pdf sets into numbered folders so the result is a ready-to-share library.
+Emits `00_总索引.html` (single file, offline) with **search**, **group tabs**, **tag chips** (difficulty A/B/C, batch category, Chinese theme) and a **reading-progress bar** (per-book read toggle, saved in the browser), plus `00_总索引.md`; `--copy` assembles the md/html/pdf sets into numbered folders so the result is a ready-to-share library.
 
 ## Files
 
@@ -56,20 +58,21 @@ Emits `00_总索引.html` (single file, offline, search + group filter) and `00_
 - `references/book-json-schema.md` — every field, with writing guidance
 - `references/gutenberg-workflow.md` — text sourcing, integrity audit, heading vocabulary
 - `references/batch-quote-pipeline.md` — the 10–30-book quote pipeline (audit → locate → pool → clean → gate)
-- `references/genre-playbooks.md` — plays/poetry/philosophy writing, pool-v2 filters, data-quality traps, full-library verification, master index
+- `references/genre-playbooks.md` — plays/poetry/philosophy writing, pool-v2 filters, data-quality traps, full-library verification, master index (tags + progress)
 - `references/publishing.md` — how to update the GitHub copy without pasting a token
-- `CHANGELOG.md` — version history (v1.0 → v1.3)
+- `CHANGELOG.md` — version history (v1.0 → v1.4)
+- `references/version-1.4.md` — what changed from 1.3 and why
 - `references/version-1.3.md` — what changed from 1.2 and why
 - `references/version-1.2.md` — what changed from 1.1 and why
 - `references/version-1.1.md` — what changed from 1.0 and why
 - `references/version-1.0.md` — original baseline note
 - `scripts/build_notes.py`, `scripts/verify_batch.py`, `scripts/md_to_html.py`
 - `scripts/audit_texts.py`, `scripts/locate_quotes.py`, `scripts/check_quotes.py`, `scripts/clean_quote_pool.py` — the quote pipeline stages
-- `scripts/build_master_index.py` — self-contained searchable HTML + Markdown index over a note library
+- `scripts/build_master_index.py` — self-contained searchable HTML (tag filter + reading progress) + Markdown index over a note library
 
 ## Version history
 
-See `CHANGELOG.md`. Current: **v1.3.0** (2026-12-10) — non-novel genre playbooks (plays/poetry/philosophy), golden-line pool-v2 filters, data-quality trap table, full-library verification, and a self-contained searchable master index (`build_master_index.py`).
+See `CHANGELOG.md`. Current: **v1.4.0** (2026-12-10) — the master index gains tag filtering (difficulty / category / theme) and saved reading progress; on top of v1.3's genre playbooks and v1.2's quote pipeline.
 
 ## Trigger phrases
 
@@ -87,6 +90,7 @@ English: "plain-English reading notes", "make a student edition of this book", "
 - **大批次金句（v1.2）**：`audit_texts.py` 先验全本/防缩写本 → `locate_quotes.py` 把记忆名句还原成原文逐字句 → `clean_quote_pool.py` 去重 → `check_quotes.py` 预检 → 再 build。30 本一次过的经验见 `references/batch-quote-pipeline.md`。
 - **非小说类型（v1.3）**：戏剧按幕/场（人物当"概念"讲）、诗歌按篇/卷、哲学与政经按论点链 + 术语表；冷门译本/戏剧/思想类改用原文佳句池。见 `references/genre-playbooks.md`。
 - **收官与总索引（v1.3）**：整库跑一遍 `verify_batch.py --tier any --pdf` 全通过后，用 `build_master_index.py` 生成可搜索的单文件 HTML 总索引（`00_总索引.html`）+ Markdown 索引，`--copy` 还可把三件套整理成可直接分享的文件夹。数据质量陷阱（中文混入英文字段、a/an 笔误、文件名不符等）见同一文档的陷阱表。
+- **标签与阅读进度（v1.4）**：总索引加了标签筛选（英文难度 A/B/C、批次分类；中文六大主题）和阅读进度——每张卡片可标记「已读」，进度存在本机浏览器，顶部有进度条与百分比，还能「仅看未读」。标签来源用 `--booklist`（英文难度+分类）和 `--cn-index`（中文主题），书名做了引号/重音/数字词的归一化匹配。
 
 安装：把本目录放到 `~/.workbuddy/skills/book-note-popular-en/`（或克隆到本地后用技能市场导入）。依赖只有 Python 3 标准库；PDF 由本机 Chrome/Edge 无头模式打印。
 

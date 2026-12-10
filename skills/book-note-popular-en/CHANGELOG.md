@@ -2,6 +2,34 @@
 
 All notable changes to this skill. Dates are local (Asia/Shanghai).
 
+## v1.4.0 — 2026-12-10
+
+Makes the master index a study tool, not just a lookup table: tag filtering and
+reading progress. Architecture, tiers and quote gate unchanged.
+
+### Added
+- `scripts/build_master_index.py` tag system: `--booklist` feeds English
+  difficulty (A/B/C) + batch-category tags, `--cn-index` feeds Chinese theme tags
+  (six buckets, whitelisted against the author tables). `norm_title` unifies
+  quotes / accents / number words / `（…）` annotations; difflib fallback.
+- Reading progress in the generated HTML: per-card read toggle, `localStorage`
+  persistence, live progress bar + percent + read/unread stats, "unread only"
+  filter, "clear progress" reset.
+- Markdown index now lists tags per book.
+- `references/version-1.4.md` — rationale and evidence.
+
+### Changed
+- `SKILL.md`: index mode, workflow C command (`--booklist` + `--cn-index`),
+  resources, quality checklist.
+- `references/genre-playbooks.md` §5 documents tags, progress, and index verification.
+
+### Evidence
+- 180-item library rebuilt: zero untagged / zero authorless; themes in six buckets
+  (史学 18 / 文学 20 / 小说 14 / 文化 12 / 宗教 8 / 语言 8); EN difficulty 9A/48B/43C,
+  every batch category exactly 10.
+- Headless render + 12-book read simulation verified (bar 7%, cards struck, counts
+  updated).
+
 ## v1.3.0 — 2026-12-10
 
 A scope-and-delivery release driven by finishing the 100-book list (batches 8–10:
