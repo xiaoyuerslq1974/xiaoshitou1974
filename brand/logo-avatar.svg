@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="小石头 AI 工作室头像">
+<title>小石头 AI 工作室 · 方形头像标识</title>
+<rect width="512" height="512" rx="96" fill="#FFFFFF"/>
+<g fill="none" stroke="#2563EB">
+  <circle cx="256" cy="256" r="200" stroke-width="11"/>
+  <circle cx="256" cy="256" r="172" stroke-width="5"/>
+</g>
+<ellipse cx="256" cy="328" rx="120" ry="56" fill="#0D9488"/>
+<ellipse cx="256" cy="256" rx="94" ry="50" fill="#E8850A"/>
+<ellipse cx="256" cy="188" rx="72" ry="42" fill="#EF5B3E"/>
+<text x="256" y="190" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="54" font-weight="700">石</text>
+</svg>

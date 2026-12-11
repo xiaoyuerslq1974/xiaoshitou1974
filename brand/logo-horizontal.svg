@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="小石头 AI 工作室">
+<title>小石头 AI 工作室 · 横版标识</title>
+<g fill="none" stroke="#2563EB">
+  <circle cx="180" cy="200" r="132" stroke-width="7"/>
+  <circle cx="180" cy="200" r="114" stroke-width="3"/>
+</g>
+<ellipse cx="180" cy="250" rx="80" ry="38" fill="#0D9488"/>
+<ellipse cx="180" cy="200" rx="62" ry="34" fill="#E8850A"/>
+<ellipse cx="180" cy="155" rx="48" ry="28" fill="#EF5B3E"/>
+<text x="180" y="157" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="36" font-weight="700">石</text>
+<text x="360" y="140" fill="#1A2230" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="68" font-weight="700" dominant-baseline="middle">小石头 AI 工作室</text>
+<text x="364" y="238" fill="#6B7280" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="26" letter-spacing="6" dominant-baseline="middle">XIAOSHITOU AI STUDIO</text>
+<text x="364" y="300" fill="#6B7280" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="32" dominant-baseline="middle">一点一点，把事情做扎实</text>
+</svg>
