@@ -1,0 +1,1 @@
+window.__PS_BODIES=window.__PS_BODIES||{};window.__PS_BODIES[32]="---\nname: principle-laziness-protocol\ndescription: \"在重构、评估改动大小，或忍不住想加抽象、加层、加信号传递时适用。偏向删除，以及能解决问题的最小改动。\"\ndisable-model-invocation: true\n---\n\n# 惰性协议\n\n- **合并决策。** 不要在多个地方重复同一个选择。把它放到一个唯一事实来源后面，把结果当成一个简单的标志传下去。\n- **最小化改动。** 做能解决问题的最小改动。更少的代码行胜过「优雅」的样板代码。";

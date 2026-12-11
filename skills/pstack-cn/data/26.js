@@ -1,0 +1,1 @@
+window.__PS_BODIES=window.__PS_BODIES||{};window.__PS_BODIES[26]="---\nname: principle-exhaust-the-design-space\ndescription: \"当面对代码库里没有先例的全新 UI 交互或架构决策时适用。先做 2–3 个相互竞争的原型并并排比较，然后再定稿。\"\ndisable-model-invocation: true\n---\n\n# 穷尽设计空间\n\n这也适用于那些用户体验取决于手感而非逻辑的产品设计决策。";

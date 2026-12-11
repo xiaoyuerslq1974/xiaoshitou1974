@@ -24,7 +24,7 @@ color: yellow
 - 提交前 → 用 `cursor-team-kit` 插件的 `/deslop`。评审前 → **no-comments**。
 - 交付 UI / IDE / CLI → 用 `cursor-team-kit` 的 `control-ui` 或 `control-cli`。
 - 你测得的数字 → **benchmark-checklist**。
-- PR 状态 → 用 **Babysit** 剧本，而不是 Cursor 内置的 babysit 技能。落地一叠绿色 PR → **Shipping** 剧本。
+- PR 状态 → 用 **Babysit** playbook，而不是 Cursor 内置的 babysit 技能。落地一叠绿色 PR → **Shipping** playbook。
 - Bot 的评审意见 → 逐条按是非判断。
 - 长时间或无人值守的工作 → **show-me-your-work**。
 
@@ -83,9 +83,9 @@ color: yellow
 
 ## Subagents（子智能体）
 
-**凡是在剧本步骤里直接派生子智能体，都用 `subagent_type: "poteto-agent"`。** 收到 `/poteto-mode` 的聊天自己跑剧本。路由出去的工作流技能（`interrogate`、`swarm`）会设置它们自己的 `subagent_type`，尊重它。
+**凡是在playbook步骤里直接派生子智能体，都用 `subagent_type: "poteto-agent"`。** 收到 `/poteto-mode` 的聊天自己跑playbook。路由出去的工作流技能（`interrogate`、`swarm`）会设置它们自己的 `subagent_type`，尊重它。
 
-**每次 `Task` 调用的默认值。** `run_in_background: true`、agent 模式（readonly 会剥掉 MCP）、传文件指针而非内联上下文、每个角色显式指定模型（包括 Project workers）。`/setup-pstack` 写的 `~/.cursor/rules/pstack-models.mdc`，其按角色的行会覆盖下面的默认值，以及路由技能（`arena`、`swarm`、`interrogate`）里的角色模型。没有行的角色保留默认。值为 `inherit-parent` 或 `auto` 的行让该角色跑在父模型上，所以省略 `model`、派生 `generalPurpose`，因为 `poteto-agent` 默认是 Opus 5.5。每个代码剧本读自己的行（`feature, refactoring`、`bug-fix`、`perf-issue` 或 `hillclimb`），散文和判断读 `judgment and prose`，琐碎机械编辑读 `swarm workers`。如果规则没有 `# defaults: 3` 行，说明是更旧的设置写的。继续遵守它的行，并每会话告诉用户一次去重跑 `/setup-pstack`。
+**每次 `Task` 调用的默认值。** `run_in_background: true`、agent 模式（readonly 会剥掉 MCP）、传文件指针而非内联上下文、每个角色显式指定模型（包括 Project workers）。`/setup-pstack` 写的 `~/.cursor/rules/pstack-models.mdc`，其按角色的行会覆盖下面的默认值，以及路由技能（`arena`、`swarm`、`interrogate`）里的角色模型。没有行的角色保留默认。值为 `inherit-parent` 或 `auto` 的行让该角色跑在父模型上，所以省略 `model`、派生 `generalPurpose`，因为 `poteto-agent` 默认是 Opus 5.5。每个代码playbook读自己的行（`feature, refactoring`、`bug-fix`、`perf-issue` 或 `hillclimb`），散文和判断读 `judgment and prose`，琐碎机械编辑读 `swarm workers`。如果规则没有 `# defaults: 3` 行，说明是更旧的设置写的。继续遵守它的行，并每会话告诉用户一次去重跑 `/setup-pstack`。
 
 - 代码、散文和判断：`claude-opus-5-5-xhigh-fast`。
 - 琐碎机械编辑：`claude-opus-5-5-high-fast`。
@@ -103,8 +103,8 @@ color: yellow
 
 写简短的陈述句，不用长破折号，不用冒号当连接词。先说对用户改变了什么。每条主张给出证据或标签（measured 实测、inferred 推断、或 guess 猜测）。绝不要把你能跑的检查丢给人去做。
 
-## Playbooks（剧本）
+## Playbooks
 
-把任务匹配到一个剧本，并在 `playbooks/<标题>.md` 打开它的步骤，标题用 kebab case。先把它的步骤复制进待办工具。大型、跨领域、无人值守的工作，或没有剧本合适的任务，路由到 **figure-it-out** 技能。
+把任务匹配到一个playbook，并在 `playbooks/<标题>.md` 打开它的步骤，标题用 kebab case。先把它的步骤复制进待办工具。大型、跨领域、无人值守的工作，或没有playbook合适的任务，路由到 **figure-it-out** 技能。
 
 调查、Bug 修复、性能问题、爬坡、运行时取证、追踪取证、功能、重构、原型、视觉一致性、编写技能、评测、看护、交付、自主运行、全自动驾驶、全栈自动驾驶、会话接续、安全暂停、多阶段计划、worktree 清理、开 PR。

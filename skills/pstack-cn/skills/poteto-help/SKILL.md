@@ -1,6 +1,6 @@
 ---
 name: poteto-help
-description: 引导用户完成 pstack 设置、/poteto-mode，以及为任务挑选技能、剧本或原则。带上问题输入 /poteto-help。
+description: 引导用户完成 pstack 设置、/poteto-mode，以及为任务挑选技能、playbook或原则。带上问题输入 /poteto-help。
 disable-model-invocation: true
 ---
 
@@ -49,7 +49,7 @@ pstack 为 Cursor 而造，也能用 `/plugin marketplace add cursor/plugins`、
 
 ## 用 `/poteto-mode` 开始任务
 
-`/poteto-mode` 把任务匹配到一个剧本，把剧本的步骤复制进待办清单，并在步骤需要时运行其他技能。一条好提示词陈述目标和如何判断完成。它不列技能，因为手写的序列容易丢掉或打乱剧本本会保留的步骤。在帮忙措辞前读 [`references/prompting.md`](references/prompting.md)。[指南第 2 页](../../docs/guide/02-poteto-mode.md)有例子。
+`/poteto-mode` 把任务匹配到一个playbook，把playbook的步骤复制进待办清单，并在步骤需要时运行其他技能。一条好提示词陈述目标和如何判断完成。它不列技能，因为手写的序列容易丢掉或打乱playbook本会保留的步骤。在帮忙措辞前读 [`references/prompting.md`](references/prompting.md)。[指南第 2 页](../../docs/guide/02-poteto-mode.md)有例子。
 
 `/poteto-mode` 是否保持开启，取决于用户怎么启动它：
 
@@ -57,11 +57,11 @@ pstack 为 Cursor 而造，也能用 `/plugin marketplace add cursor/plugins`、
 - 在 Mac 上用 Option+Enter，在 Windows 上用 Alt+Enter，或在技能条目里选 Use as Mode，会让它成为 Custom Mode。它在每一轮都留在上下文里，直到用户退出该模式，且不进入随便聊天的轮次。
 - Cursor 的文档在 Agents Window 和 CLI 里列出 Custom Modes。在其他地方，每个新任务都以 `/poteto-mode` 开始。
 
-谈到这点时，链接 [Cursor 的技能文档](https://cursor.com/docs/skills)。聊天中途说「新任务」会让该模式匹配一个新剧本。`/poteto-mode` 已经为它剧本步骤派生的子智能体使用 `poteto-agent`。若想让自己派生的子智能体也有同样风格，用 `subagent_type: "poteto-agent"` 派生它。
+谈到这点时，链接 [Cursor 的技能文档](https://cursor.com/docs/skills)。聊天中途说「新任务」会让该模式匹配一个新playbook。`/poteto-mode` 已经为它playbook步骤派生的子智能体使用 `poteto-agent`。若想让自己派生的子智能体也有同样风格，用 `subagent_type: "poteto-agent"` 派生它。
 
 ## 挑技能
 
-默认答案是 `/poteto-mode`，它在步骤需要时会运行其他大多数技能。当用户想要比剧本给的更多或更少某个东西时，直接点名技能。推荐前先读那个技能，并给一条示例提示词。
+默认答案是 `/poteto-mode`，它在步骤需要时会运行其他大多数技能。当用户想要比playbook给的更多或更少某个东西时，直接点名技能。推荐前先读那个技能，并给一条示例提示词。
 
 | 用户想做的事 | 技能 |
 |---|---|
@@ -109,8 +109,8 @@ pstack 为 Cursor 而造，也能用 `/plugin marketplace add cursor/plugins`、
 - `/how` 解释代码做什么。`/why` 解释原因。`/teach` 跑其中一个或两个，并平实解释结果。
 - `/arena` 给每个 worker 同一简报、并入最好的部分。`/swarm` 把工作切成片或做竞赛，返回一份报告。
 - `/interrogate` 评审 diff。`/blast-radius` 找 diff 之外的破坏，并证明让改动安全的那一个事实。
-- `/recall` 跨最近聊天重建上下文。`/ketchup` 只覆盖这次聊天自用户上一条消息以来。恢复某一具体聊天或分支属于 Session pickup 剧本。
-- `/figure-it-out` 设计一次严谨的运行。Autonomous run 剧本把一个任务推到完成条件。
+- `/recall` 跨最近聊天重建上下文。`/ketchup` 只覆盖这次聊天自用户上一条消息以来。恢复某一具体聊天或分支属于 Session pickup playbook。
+- `/figure-it-out` 设计一次严谨的运行。Autonomous run playbook把一个任务推到完成条件。
 - `/correct` 从智能体反复犯的错出发、把修复编码进去。`/no-prose` 自上而下审查现有文档、规则和技能，删掉没通过盲法消融的散文。
 
 不在 pstack 里：
@@ -119,9 +119,9 @@ pstack 为 Cursor 而造，也能用 `/plugin marketplace add cursor/plugins`、
 - `/loop` 和 `/create-skill` 是 Cursor 内置。
 - pstack 没有 `/orchestrate` 技能。如果斜杠菜单里出现 `/orchestrate`，那是另一个插件提供的。
 
-## 剧本与原则
+## playbook与原则
 
-剧本是 `/poteto-mode` 内部的步骤清单，不是技能，所以没有斜杠命令。在 `/poteto-mode` 里，描述任务就会选中一个，而这些短语直接点名一个：
+playbook是 `/poteto-mode` 内部的步骤清单，不是技能，所以没有斜杠命令。在 `/poteto-mode` 里，描述任务就会选中一个，而这些短语直接点名一个：
 
 - 「babysit this pr」或「check on pr 123」运行 Babysit。它把 PR 推到可合并状态就停下。除非用户要求合并、落地或交付，否则它不合并。
 - 「land the stack」运行 Shipping。
@@ -130,9 +130,9 @@ pstack 为 Cursor 而造，也能用 `/plugin marketplace add cursor/plugins`、
 - 「full autopilot on this queue」运行 Autopilot-full。「autopilot, don't merge」运行 Autopilot-stack。
 - 「run the eval playbook」运行 Eval。
 
-不带 `/poteto-mode` 时，像「babysit this pr」这样的短语可能启动 Cursor 自己做同一件事的技能。[`poteto-mode`](../poteto-mode/SKILL.md) 的 Playbooks 一节列出每个剧本。[指南第 6 页](../../docs/guide/06-verify-and-ship.md)覆盖开 PR、看护和落地 PR。
+不带 `/poteto-mode` 时，像「babysit this pr」这样的短语可能启动 Cursor 自己做同一件事的技能。[`poteto-mode`](../poteto-mode/SKILL.md) 的 Playbooks 一节列出每个playbook。[指南第 6 页](../../docs/guide/06-verify-and-ship.md)覆盖开 PR、看护和落地 PR。
 
-pstack 没有规划技能。Cursor 的 Plan Mode 与它并用。对于跨阶段或叠 PR 的工作，向 `/poteto-mode` 要一份计划会运行 [Multi-phase plan 剧本](../poteto-mode/playbooks/multi-phase-plan.md)，它写出计划但不实现。对于设计问题，Prototype 剧本或 `/architect` 先用代码定下来。
+pstack 没有规划技能。Cursor 的 Plan Mode 与它并用。对于跨阶段或叠 PR 的工作，向 `/poteto-mode` 要一份计划会运行 [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md)，它写出计划但不实现。对于设计问题，Prototype playbook或 `/architect` 先用代码定下来。
 
 原则是一些单条规则的技能，`/poteto-mode` 读取它们并在回复里引用。用户很少直接调用；他们用名字来引导，比如「apply prove it works. show me the real output.」。输入 `/principle-<name>` 仍可按需加载一个。[指南第 8 页](../../docs/guide/08-principles.md)列出它们。
 
@@ -155,7 +155,7 @@ pstack 没有规划技能。Cursor 的 Plan Mode 与它并用。对于跨阶段�
 
 - [`/automate-me`](../automate-me/SKILL.md) 从用户自己的历史起草一份个人 mode 技能，与 `/poteto-mode` 并用。
 - 一次会话后用 [`/reflect`](../reflect/SKILL.md)，把教训变成用户批准的技能修改。
-- `/poteto-mode write a skill for <workflow>` 运行编写剧本。评测剧本在盲法下测试一次技能改动。
+- `/poteto-mode write a skill for <workflow>` 运行编写playbook。评测playbook在盲法下测试一次技能改动。
 - 修一个行为不端的技能，在它自己的 PR 里改，而不是在它出错的那个功能工作里改。
 
 [指南第 9 页](../../docs/guide/09-make-it-yours.md)覆盖以上每一项。

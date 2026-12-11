@@ -27,7 +27,7 @@ disable-model-invocation: true
 
 ## 3. 对幸存的散文跑盲法消融评测
 
-每当还有散文需要证明其价值时，遵循 **poteto-mode** 技能的 [Eval 剧本](../poteto-mode/playbooks/eval.md) 来做盲法和评分卫生。
+每当还有散文需要证明其价值时，遵循 **poteto-mode** 技能的 [Eval playbook](../poteto-mode/playbooks/eval.md) 来做盲法和评分卫生。
 
 1. 从仓库里挑 1 或 2 个有代表性的真实任务，每个都带客观评分标准和自动化压力/探针测试。
 2. 在跑任一臂之前预先注册裁剪规则。例如，丢掉较大的文本集，除非它的中位数以至少 2 分胜过较小集，且没有探针回归。

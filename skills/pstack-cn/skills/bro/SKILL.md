@@ -1,6 +1,6 @@
 ---
 name: bro
-description: 用平实的、没有人话黑话的语言复述上一条消息。
+description: 用平实的大白话复述上一条消息，不用行话。
 disable-model-invocation: true
 ---
 

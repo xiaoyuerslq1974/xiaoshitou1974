@@ -1,0 +1,1 @@
+window.__PS_BODIES=window.__PS_BODIES||{};window.__PS_BODIES[59]="---\nname: why\ndescription: \"用于『为什么 X 会这样』『为什么我们选了 Y』、设计原理、回归、事后复盘或有数据支撑的阈值。返回一份带引用的、关于决策与取舍的解读。运行时行为问题请用 how。\"\ndisable-model-invocation: true\n---\n\n# Why（为什么）\n\n从记录中找答案，而不是从代码里猜：读引入目标对象以及后续每次改动的提交和 PR 讨论，线索不足时再找其他来源。引用作者写下的话，把你自己的推断标明为推断，并说清楚记录没有回答什么。";

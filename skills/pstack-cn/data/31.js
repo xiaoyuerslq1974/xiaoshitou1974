@@ -1,0 +1,1 @@
+window.__PS_BODIES=window.__PS_BODIES||{};window.__PS_BODIES[31]="---\nname: principle-guard-the-context-window\ndescription: \"当上下文快被填满时适用：大量输出、超长文件、重复读取、扇出规划。把批量任务路由给子智能体；主线程里只留摘要，不要留原始负载。\"\ndisable-model-invocation: true\n---\n\n# 守护上下文窗口\n\n**为什么：** 上下文溢出会降低推理质量、产生压缩伪影，并让工作停滞。\n\n**模式：**\n- **给阶段定尺寸、给范围设上限。** 限制每个阶段的文件数，设定轮次预算，把机制本身的开销算进去。";
