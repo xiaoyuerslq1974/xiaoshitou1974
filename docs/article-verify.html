@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>160 本书、4800 条引文，一条都不能错——我怎么校验</title>
+<meta name="description" content="批量做读书笔记，最危险的不是写错观点，是引错原话。这篇讲清金句逐字校验的规则、五类必错、两道门禁，以及 160 种书跑下来真正管用的是哪几条。">
+<style>
+  :root{ --ink:#1c2024; --ink2:#3f474f; --ink3:#767f89; --line:#e8ebef; --blue:#2563eb; }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:#fff; color:var(--ink);
+    font-family:"Songti SC","SimSun","Noto Serif CJK SC",Georgia,serif;
+    font-size:17.5px; line-height:1.95; letter-spacing:.012em;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:56px 24px 90px;}
+  h1{
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:29px; line-height:1.45; letter-spacing:-.01em;
+    margin:0 0 10px; font-weight:700;
+  }
+  .meta{
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:13px; color:var(--ink3); letter-spacing:.04em;
+    padding-bottom:26px; border-bottom:1px solid var(--line); margin-bottom:34px;
+  }
+  h2{
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:20px; font-weight:700; margin:52px 0 18px; letter-spacing:-.005em;
+    padding-left:13px; border-left:4px solid var(--blue); line-height:1.5;
+  }
+  h3{
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:17px; font-weight:700; margin:32px 0 12px; color:var(--ink);
+  }
+  p{margin:0 0 20px;}
+  strong{font-weight:700; color:#0f1216;}
+  blockquote{
+    margin:26px 0; padding:16px 20px; background:#f7f9fc;
+    border-left:3px solid #c9d6ee; border-radius:0 4px 4px 0;
+  }
+  blockquote p{margin:0; color:var(--ink2); font-size:16px; line-height:1.85;}
+  ul,ol{margin:0 0 20px; padding-left:24px;}
+  li{margin-bottom:9px;}
+  ul li::marker{color:#9aa4b2;}
+  hr{border:0; border-top:1px solid var(--line); margin:46px 0;}
+  code{
+    font-family:Consolas,Menlo,monospace; font-size:.92em;
+    background:#f2f4f8; padding:1px 5px; border-radius:3px; color:#1f4b8f;
+  }
+  pre{
+    font-family:Consolas,Menlo,monospace; font-size:13.5px; line-height:1.75;
+    background:#f7f9fc; border:1px solid var(--line); border-radius:6px;
+    padding:16px 18px; overflow-x:auto; margin:0 0 22px; color:#243040;
+  }
+  pre code{background:none; padding:0; color:inherit; font-size:1em;}
+  .end{
+    margin-top:56px; padding-top:22px; border-top:1px solid var(--line);
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:13px; color:var(--ink3); line-height:1.9;
+  }
+  @media (max-width:640px){
+    body{font-size:16.5px; line-height:1.9;}
+    .wrap{padding:34px 18px 64px;}
+    h1{font-size:23px;}
+    h2{font-size:18px; margin-top:40px;}
+  }
+  .brand-line{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid #e5e7eb;}
+  .brand-line img{height:34px;width:auto;}
+  .brand-line span{color:var(--sub,#6b7280);font-size:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>160 本书、4800 条引文，一条都不能错——我怎么校验</h1>
+<div class="meta">读书笔记库 · 世界名著 160 种 ｜ 方法笔记 ｜ <a href="./" style="color:#2563eb;text-decoration:none;">← 回到书目</a> · <a href="./article.html" style="color:#2563eb;text-decoration:none;">制作手记</a></div>
+
+<p>先说一件让我坐直了的事。</p>
+<p>做《假如明天来临》第二部的时候，我挑了一句自认为很好的话，写进笔记，标了「第三十四章」。生成、排版、出 PDF，一路顺利。直到校验脚本报了一行错：<strong>金句非逐字。</strong></p>
+<p>那句话不在这一册里。它属于第一部。</p>
+<p>这句话本身没错，写得也好，放在那段情节里也说得通——唯一的毛病是：<strong>它不在这本书里。</strong>读者翻到第三十四章，找不到它。</p>
+<p>这就是批量做笔记最危险的地方。不是观点写错，是引错原话。观点错了，读者会不同意；原话错了，读者会不相信你——而且是永久地不相信。</p>
+<hr>
+
+<h2>一、先把「对」定义清楚</h2>
+<p>「引文准确」这句话听起来天经地义，落成可执行的规则，只有一个判据：</p>
+<blockquote><p>把引文里的标点全去掉，剩下的字，必须原样出现在底本里。</p></blockquote>
+<p>代码只有一行：</p>
+<pre><code>def norm(s):
+    # 只留汉字与数字，标点、空格、换行、引号、破折号全部丢掉
+    return re.sub(r"[^\u4e00-\u9fff0-9]", "", s or "")</code></pre>
+<p>判定就是：<code>norm(引文) in norm(底本全文)</code>。</p>
+<p>为什么先去标点？因为各译本的标点太乱：半角逗号、直角引号、行内断行、破折号长短不一。笔记里统一成现代规范，这是排版问题，不该判成引文错误。</p>
+<p><strong>但文字本身一个字都不能动。</strong>多一字、少一字、换一字、换个异体字，全部判不通过。这条线划在这里，是为了让「我没记清」和「排版不一样」区分开——前者是事故，后者不是。</p>
+
+<h2>二、五类必错</h2>
+<p>160 种书跑下来，判不通过的情形几乎全落在这五类里。每一类都配一个真例，因为规则说得再清楚，不如看一次现场。</p>
+
+<h3>1. 跨册取句</h3>
+<p>就是开头那一例。《假如明天来临》分两册两个文件，笔记挂在第二部，引文取自第一部。</p>
+<p><strong>对策</strong>：确认这句话在<code>src_file</code>指向的那一册里。分部、分卷、上下册的书，先按册分开搜，不要凭印象。</p>
+
+<h3>2. 跨引号拼接（最常见）</h3>
+<p>原文里句子中间夹着说话人，引文把两段引号内容接起来，等于凭空删掉了「某某说」。</p>
+<p>《专横》里原文是：</p>
+<blockquote><p>「我的每一个幸福都亏了，」达西说，「我的每一个幸福……」</p></blockquote>
+<p>引文写成「我的每一个幸福都亏了……我的每一个幸福」，必然对不上。</p>
+<p>《红灯区的国王》里：</p>
+<blockquote><p>「他曾经是国王，」格拉夫语不连贯地说，「因为他就是红灯区。」</p></blockquote>
+<p>《较量》里：</p>
+<blockquote><p>「为保家而藏手枪弊多利少，」埃斯珀兰萨说，「因为手枪的拥有者往往不会使用它们。」</p></blockquote>
+<p>这三处我全踩过。看起来是一句完整的话，实际上中间那道引号一断，原文就分成两段了。</p>
+<p><strong>对策</strong>：只取<strong>一段连续引号内</strong>的文字，剩下的半句写进注释：「原文接着是……」。</p>
+<p>这条规则顺带解决了另一个坑：用省略号压缩长句。省略号在归一化时会被删掉，等于要求首尾直接相连，中间省掉的字一样判错。</p>
+
+<h3>3. 漏字、改字、顺手润色</h3>
+<ul>
+  <li>《英雄折腰》里有一句，我写成「我已经叫了十九载」——底本漏了一个「已」，不通过；补回去才对。</li>
+  <li>同一本书，我写「小姐的手好温暖」，底本作「莞儿的手好温暖」。人物称呼不能换。</li>
+  <li>底本把「像」写作「象」，我改回「像」，判错。</li>
+</ul>
+<p>这三条的共同点：<strong>都是「我觉得这样更顺」改出来的。</strong>引文不是我的文字，是我借来的文字。借来的东西，原样还。</p>
+<p><strong>对策</strong>：从底本复制，不要凭记忆敲。敲完再视检一遍数字、否定词、人称——这三处最容易错。</p>
+
+<h3>4. 位置标错</h3>
+<p>引文本身对，但标了别的章。这一类<strong>机器查不出来</strong>——它只查文字，不查位置。</p>
+<p>而读者一翻就发现。</p>
+<p><strong>对策</strong>：用「关键字 → 最近的章标记」定位，不靠记忆：</p>
+<pre><code>heads = [(m.start(), m.group()) for m in re.finditer(r"第[一二三四五六七八九十]{1,3}章", src)]
+def pos(kw):
+    i = src.find(kw)
+    prev = [t for o, t in heads if o &lt;= i]
+    print(kw, "-&gt;", prev[-1] if prev else "章前")</code></pre>
+
+<h3>5. 把非正文当正文</h3>
+<p>目录页、内容提要、代序、名家导读、卷末解说、译者后记——都不算这本书的正文。</p>
+<p>卷首导读尤其危险：它常常把结局讲完，读它能省很多时间，但引文必须回正文取。</p>
+<p><strong>对策</strong>：侦察底本时先确定正文起止位置，取句时避开边界外的段落。</p>
+
+<h2>三、两道门禁，不是一道</h2>
+<p>规则定好了，还得有人执行。我的做法是两道关卡，彼此独立：</p>
+<ul>
+  <li><strong>第一道，生成时预检</strong>：拼装 md 的同时比对底本，不合格的<strong>整本跳过</strong>，不产出半成品。一次列出全部问题，按书分组。</li>
+  <li><strong>第二道，成品复核</strong>：只看已经生成的 md、html、pdf，把同一套标准再走一遍，另外检查 HTML 里金句卡数量对不对、PDF 有没有文字层。</li>
+</ul>
+<p>为什么要两道？因为一道门禁挡的是「写错」，另一道挡的是「生成坏了却没人发现」。</p>
+<p>第一道拦住输入端的错误：少一节课、混进禁词、夹了英文、引文对不上。第二道拦住输出端的损坏：md 对了但 html 渲染丢了一块、pdf 打印成了空白页、金句卡少了三张。</p>
+<p>这两个失败模式完全不一样，用一个脚本同时管，最后往往是两头都不严。</p>
+<p>还有一条纪律：<strong>报错只改数据，不手改成品。</strong>手改的 md 下一次重建就被覆盖，问题会原样回来。</p>
+
+<h2>四、机器查不出来的那一半</h2>
+<p>校验能保证「这句确实是原文」，保证不了「这句该选」。</p>
+<p>有一条判据我用了 160 遍，还是觉得最难：</p>
+<blockquote><p>如果我说不清这句为什么重要，它就不是金句，它只是一句话。</p></blockquote>
+<p>有些句子完全符合原文，读起来也漂亮，但放在任何一本书里都成立——那就是漂亮废话。这种句子机器不会拦，只能靠人删。</p>
+<p>还有人物关系、情节因果、译本之间的差异，机器一概不判。所以每批做完，我会抽两三本通读，专挑最长的引文回底本肉眼扫一遍：<strong>长句最容易藏漏字。</strong></p>
+
+<h2>五、代价与收益</h2>
+<p>算笔实在账。</p>
+<p>160 种，每本 25 到 30 句，合计约 4800 条引文。最终判不通过、返工重做的不超过 20 条，比例很低。</p>
+<p>但每一条返工的成本是：改一句 → 重新生成 md / html / pdf → 重建索引，单本大约一分钟；如果牵动批次统计，还要再走一遍台账。</p>
+<p>所以结论很朴素：<strong>取句阶段多花五分钟，胜过收尾阶段返工半小时。</strong></p>
+<p>而且出事的时间点有规律——第 29、30 批是连续赶工的段落，那两批的引文错误占了全部返工的一半以上。<strong>赶工的时候，人会自动开始「复述」，而不是「复制」。</strong></p>
+<p>这就是为什么把门禁做成硬的：人的状态靠不住，规则得靠得住。</p>
+
+<h2>六、可以拿走的三条</h2>
+<p>如果你也在批量做内容，不管是不是读书笔记，这三条大概都用得上。</p>
+<ol>
+  <li><strong>把「对」写成一行可执行的判据。</strong>不要停在「要准确」这种话上。「去掉标点后必须原样子串匹配」是可以运行的；「引文要忠实」不是。</li>
+  <li><strong>门禁设两道，输入一道、输出一道。</strong>写错和生成坏是两种病，用一种药治，两种都治不好。</li>
+  <li><strong>宁可少做一本，不能错一本。</strong>一份引错原话的笔记，比没有这份笔记更糟。读者给你信任是没有理由的，被辜负一次就没有第二次。</li>
+</ol>
+<hr>
+<h2>这套东西在哪</h2>
+<p>技能和脚本都在仓库里：<a href="https://github.com/xiaoyuerslq1974/xiaoshitou1974/tree/main/skills/book-note-popular" style="color:#2563eb;text-decoration:none;">skills/book-note-popular</a>。装法、跑法、字段表都写在里面，纯 Python 标准库，不依赖第三方包。</p>
+<p>整个库的来龙去脉，另一篇写得更全：<a href="./article.html" style="color:#2563eb;text-decoration:none;">180 份经典导读，我做出来了，也说说哪里差点出错</a>。</p>
+<p>有讲错的地方，欢迎指出——包括这篇。</p>
+
+<div class="end">
+  本文来自「读书笔记库」方法记录。世界名著 160 种，约 4800 条引文，全部逐字对照底本校验。<br>
+  在线浏览：xiaoyuerslq1974.github.io/xiaoshitou1974 ｜ 工具链：github.com/xiaoyuerslq1974/xiaoshitou1974
+  <div class="brand-line" style="justify-content:flex-start">
+    <img src="logo.png" alt="小石头 AI 工作室">
+    <span>小石头 AI 工作室 · 一点一点，把事情做扎实</span>
+  </div>
+</div>
+</div>
+</body>
+</html>
