@@ -1,8 +1,11 @@
+<p align="right"><b>中文</b> ｜ <a href="README.en.md">English</a></p>
+
 <p align="center">
   <img src="docs/logo.png" alt="小石头 AI 工作室" width="560">
 </p>
 
-<p align="center">180 份经典导读，加三个可以复用的 WorkBuddy 技能。</p>
+<p align="center"><b>三个开源技能，把一本书做成学生能读的导读。</b><br>
+附带成品：180 份经典导读（中文 80 + 英文 100），每本十节，引文逐字对照原书。</p>
 
 > 出品：**小石头 AI 工作室** ｜ 一点一点，把事情做扎实。
 
@@ -15,7 +18,7 @@
 - 📚 笔记成品（PDF，180 份）：百度网盘，见下方
 - 🧰 生产工具（3 个技能）：就放在这个仓库里，clone 下来即可用
 - 🌐 站点有英文版（English version）：[xiaoyuerslq1974.github.io/xiaoshitou1974/en.html](https://xiaoyuerslq1974.github.io/xiaoshitou1974/en.html)
-- ✍️ [制作手记](https://xiaoyuerslq1974.github.io/xiaoshitou1974/article.html)：引文怎么逐字核、缩写本怎么揪出来、为什么最后只交 PDF
+- ✍️ [制作手记](https://xiaoyuerslq1974.github.io/xiaoshitou1974/article.html)：引文怎么逐字核、缩写本怎么揪出来、为什么最后只交 PDF ｜ [方法笔记](https://xiaoyuerslq1974.github.io/xiaoshitou1974/article-verify.html)：160 本书、4800 条引文，一条都不能错
 
 ![索引页](docs/index.png)
 
