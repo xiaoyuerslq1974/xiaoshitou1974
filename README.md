@@ -63,7 +63,7 @@
 | 技能 | 做什么 |
 |---|---|
 | [`book-note-popular-en`](skills/book-note-popular-en/) | 英文经典的通俗版导读。JSON 驱动批量生产，引文逐字校验，输出 PDF；配一套 10–100 本的书单流水线。 |
-| [`book-note-popular`](skills/book-note-popular/) | 中文书的通俗版导读。同一套十节架构的中文版，含 OCR 校订流程。 |
+| [`book-note-popular`](skills/book-note-popular/) | 中文书的通俗版导读。同一套十节架构，单本精修与整库批量都支持：台账记进度、双道校验收金句、六维索引可检索。160 种世界名著就是这么做完的。 |
 | [`github-access-assistant`](skills/github-access-assistant/) | 在没有 PAT、`github.com` 又不通的网络环境下把内容发上 GitHub：设备码授权、按域名代理、Git Data API 提交、发布后回读校验。 |
 
 ### 怎么装
@@ -87,6 +87,8 @@ cp -r xiaoshitou1974/skills/book-note-popular-en ~/.workbuddy/skills/
 
 一批 30 本、300 条引文，一次过。
 
+中文版（2.0）用的是同一套判定：`build_batch.py` 生成时先比对一遍，`verify_batch.py` 再只看成品复核一遍，两边判据一致——标点归一后，文字必须原样出现在底本里。160 种、约 4800 条引文，全部过。
+
 ---
 
 ## 目录结构
@@ -98,7 +100,7 @@ skills/
     scripts/                6 个流水线脚本 + 索引生成器
     references/             类型写法手册、金句流水线、数据陷阱
     assets/                 笔记模板、示例数据
-  book-note-popular/        中文通俗版技能
+  book-note-popular/        中文通俗版技能（单本精修 + 批量生产线）
   github-access-assistant/  GitHub 发布技能
 docs/                       README 用的截图
 ```
