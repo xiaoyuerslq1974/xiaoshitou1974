@@ -41,7 +41,11 @@ def md_to_html(md):
             out.append('</tbody></table>')
             continue
         m_ol = re.match(r'^(\d+)\. (.*)$', ln)
-        if ln.startswith('# '):
+        m_cont = re.match(r'^——\s*(.*)$', ln.strip())
+        if m_cont and out and out[-1].endswith('</li>') and 'quote-item' in out[-1]:
+            # 金句卡内的续行（—— 注解）：并入上一张卡片，避免编号被重置
+            out[-1] = out[-1][:-5] + f'<span class="qnote">—— {inline(m_cont.group(1))}</span></li>'
+        elif ln.startswith('# '):
             close_lists(); out.append(f'<h1>{inline(ln[2:])}</h1>')
         elif ln.startswith('## '):
             close_lists(); out.append(f'<h2>{inline(ln[3:])}</h2>')
@@ -81,6 +85,7 @@ blockquote{background:var(--quote);border-left:4px solid var(--gold);margin:14px
 ul,ol{margin:10px 0;padding-left:28px}
 li{margin:7px 0}
 li.quote-item{background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:12px 0;list-style-position:outside}
+.qnote{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:#6b5638;font-size:15px}
 table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15.5px}
 th{background:var(--accent);color:#fff;padding:10px 12px;text-align:left;font-weight:600}
 td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
