@@ -69,3 +69,16 @@ python scripts/build_index_excel.py --lib <笔记输出目录> --work <同上>
 
 - **2.0**（2026-12-13）：批量生产线、双道校验、六维索引、脚本参数化。实绩：160 种、32 批、480 个文件、约 4800 条金句全部逐字校验。
 - **1.0**（2026-12-08）：十节架构定稿，基准样章《乡土中国》。
+
+---
+
+## English summary
+
+**book-note-popular** turns a reading note — or an entire source text — into a plain-language guide for students and general readers: ten sections, delivered as md / html / pdf.
+
+Two modes. *Single book*: write against `assets/note-template.md`. *Whole library*: one JSON record per book, then `build_batch.py` to generate, `verify_batch.py` to check the finished files, and the two `build_index_*` scripts to build a searchable index.
+
+The one rule that never bends: **every quotation must match the source word for word.** Punctuation is normalized before comparison; characters are not. A quote split across an inserted speaker tag, a line borrowed from another volume, or a "improved" word all fail. 160 titles and roughly 4,800 quotations were verified this way.
+
+Version 2.0 adds the progress ledger, two independent checks (input and output), a six-dimension index, and parameterized scripts — `--src`, `--out`, `--work` — so the same code runs against any library.
+
