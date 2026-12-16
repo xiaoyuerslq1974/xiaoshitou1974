@@ -115,3 +115,17 @@
 
 ### F2. 用户节奏
 - 用户说「一步一步来」「不要着急」时：先备料、出思路、给选项，等明确批准再改代码；备工具与修 bug 分开。
+
+## G. 播放跳转与快进（v0.19.0）
+
+### G1. 「播放中不能快进 / 拖进度条没反应」
+- **现象**：视频正在播时，拖进度条、点时间线、按跳转键都没有反应，播放头跳回原位；且界面本来也没有快退/快进按钮或快捷键（←/→ 只是逐帧）。
+- **根因**：`SeekBar` 与 `TimelinePanel` 只调 `store.setPlayhead()`；而 `PreviewStage` 里同步 `<video>` 的 effect 写了 `if (player && !player.isPlaying())` —— **播放中根本不 seek**，下一帧 `tickLoop` 又用 `video.currentTime` 反算把播放头覆盖回去。等于「播放中所有跳转都是空操作」。
+- **修法**：
+  - 新增 `player/transport.ts`（`SKIP_STEP_SEC=5`、`skipTarget(current, deltaSec, total)` 夹在 [0,total]）。
+  - 跳转统一走事件：`SeekBar` / `TimelinePanel`（点击、拖动、关键帧菱形）派发 `player:seek`；`PreviewPanel` 监听后 `setPlayhead + player.setCurrentTick + player.seek`（播放中 seek 不 pause，音频重排，`tickLoop` 继续）。
+  - `PlayerService.seek()` 开头先 `this.lastTick = tick`，避免异步/旧值把播放头拉回。
+  - 控制栏加 ⏪ / ⏩（±5 秒，派发 `player:skip`）；hotkeys：`Shift+←/→` = ±5 秒、`Home/End` = 首尾。
+  - 顺带修状态不同步：`player:step` 事件里 `setPlaying(false)`（按钮也改走同一事件）；`onPause` 同步 `setPlaying(false)`；时间线「停止」改派发 `player:pause`。
+- **测试**：`tests/unit/transport.test.ts`（边界/换算）+ `player-service.test.ts`「播放中 seek/快进：立刻改 video.currentTime，继续播放不被旧位置拉回」。
+- **教训**：**「播放中才能做的操作」别只看暂停路径的 effect**；有 `!isPlaying()` 守护的同步逻辑，要专门给播放中留命令通道（事件 → seek），否则用户最常见的动作恰恰失效。改 seek 相关逻辑务必检查三处：谁改 store、谁改 video、谁每帧反算覆盖。
